@@ -20,6 +20,8 @@ Les données sont séparées par dates :
 | Mi-mars au 17 avril 2020 | Régler les seuils |
 | À partir du 18 avril 2020 | Test final, qui contient les 4 pannes |
 
+Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une bonne alerte : au moins 2 heures avant la fin de la panne, avec au plus une fausse alerte toutes les 2 semaines ([cahier des charges](docs/03_cahier_des_charges.md)).
+
 ## Limites connues dès le départ
 
 - Quatre pannes, c'est très peu : les résultats seront donnés panne par panne, sans pourcentage.
@@ -31,7 +33,7 @@ Les données sont séparées par dates :
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
 - [x] 1. Comprendre le compresseur ([détails](docs/01_comprendre_le_compresseur.md))
 - [x] 2. Explorer les données ([détails](docs/02_explorer_les_donnees.md))
-- [ ] 3. Cahier des charges
+- [x] 3. Cahier des charges ([détails](docs/03_cahier_des_charges.md))
 - [ ] 4. Architecture
 - [ ] 5. Signal : les cycles du compresseur
 - [ ] 6. Méthodes simples : règle et carte de contrôle EWMA
