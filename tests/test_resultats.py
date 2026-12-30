@@ -46,3 +46,18 @@ def test_le_cahier_des_charges_reprend_les_regles():
         assert f"| {ligne} | {semaines} | {p['fausses_alertes_max']} |" in texte
     for chiffre in (b["pannes_trouvees_par_hasard"], b["rythme_max_si_zero_alerte_au_reglage"]):
         assert str(chiffre).replace(".", ",") in texte
+
+
+def test_les_cycles_publies_s_arretent_avant_le_test():
+    jours = pd.read_csv(RESULTATS / "05_cycles_par_jour.csv", parse_dates=["jour"])
+    assert jours.jour.max() < DEBUT_TEST
+    blocs = pd.read_csv(RESULTATS / "05_cycles_par_bloc.csv")
+    assert all(pd.Timestamp(BLOCS[b][0]) < DEBUT_TEST for b in blocs.bloc)
+
+
+def test_la_page_des_cycles_reprend_les_chiffres():
+    texte = (RACINE / "docs" / "05_cycles.md").read_text(encoding="utf-8")
+    r = json.loads((RESULTATS / "05_cycles.json").read_text(encoding="utf-8"))
+    for jour in r["jours_avec_un_remplissage_de_plus_d_une_heure"].values():
+        assert f"| {jour['heures']} h | {jour['cycles_termines']} |".replace(".", ",") in texte
+    assert str(r["cycles_avec_un_pic_a_moins_de_60_s_pct"]).replace(".", ",") in texte

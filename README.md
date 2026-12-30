@@ -35,7 +35,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 2. Explorer les données ([détails](docs/02_explorer_les_donnees.md))
 - [x] 3. Cahier des charges ([détails](docs/03_cahier_des_charges.md))
 - [x] 4. Architecture ([détails](docs/04_architecture.md))
-- [ ] 5. Signal : les cycles du compresseur
+- [x] 5. Signal : les cycles du compresseur ([détails](docs/05_cycles.md))
 - [ ] 6. Méthodes simples : règle et carte de contrôle EWMA
 - [ ] 7. Modèles : Isolation Forest et autoencodeur
 - [ ] 8. Évaluation
