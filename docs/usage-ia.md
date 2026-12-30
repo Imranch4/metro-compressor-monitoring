@@ -1,0 +1,9 @@
+# Usage de l'IA
+
+Ce projet est réalisé avec un assistant de programmation par IA. Ce journal dit, étape par étape, qui a fait quoi.
+
+Trois parties sont réservées à l'auteur du projet : écrire la règle simple de détection, choisir et justifier les seuils, analyser à la main les fausses alertes. L'assistant y donne le but et des indices, puis corrige.
+
+| Étape | Fait par l'assistant | Fait par l'auteur |
+|---|---|---|
+| 0. Préparation | Dossiers, fichiers de configuration, tests, mesure de la mémoire, textes, commit | Sujet, question, choix des données et des outils, règles d'évaluation, création du dépôt GitHub |
