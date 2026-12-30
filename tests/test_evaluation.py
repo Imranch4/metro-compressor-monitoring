@@ -1,12 +1,17 @@
-"""Vérifie le jugement final des méthodes sur des cas inventés."""
+"""Vérifie le jugement final des méthodes sur des cas inventés, puis les résultats publiés."""
+import json
+
 import pandas as pd
 import pytest
 
+from donnees import RACINE
 from evaluer import bilan, conclure
+from fiches_fausses_alertes import regrouper
 from regles import (FAUSSE, MANQUEE, NEUTRE, PREDITE, SUITE, TARDIVE, UTILE, charger_regles, classer_alertes,
                     compter_alertes, pannes, recommander)
 
 REGLES = charger_regles()
+RESULTATS = RACINE / "docs" / "resultats"
 
 
 def dates(*textes):
@@ -71,3 +76,50 @@ def test_une_methode_qui_depasse_la_limite_n_est_pas_recommandee():
 def test_mieux_vaut_ne_rien_installer_qu_une_methode_inutile():
     b = bilan(dates("05-10 12:00"), dates("05-10 12:00"), REGLES, 10, False)
     assert conclure({"règle simple": b, "carte EWMA": b}, REGLES, 10) is None
+
+
+def resultats():
+    return json.loads((RESULTATS / "08_evaluation.json").read_text(encoding="utf-8"))
+
+
+def ecrire_delai(heures):
+    minutes = round(abs(heures) * 60)
+    duree = f"{minutes // 60} h {minutes % 60:02d}" if minutes >= 60 else f"{minutes} min"
+    return f"{duree} {'avant' if heures < 0 else 'après'}"
+
+
+def test_la_page_reprend_les_resultats():
+    texte = (RACINE / "docs" / "08_evaluation.md").read_text(encoding="utf-8").replace("**", "")
+    r = resultats()["principal"]
+    methodes = list(r["methodes"].values())
+    for i in range(4):
+        pannes_i = [m["pannes"][i] for m in methodes]
+        assert len({p["jugement"] for p in pannes_i}) == 1
+        assert f"| {' | '.join(ecrire_delai(p['delai_h']) for p in pannes_i)} | {pannes_i[0]['jugement']} |" in texte
+    for cle, forme in (("fausses_alertes", "{}"), ("par_semaine", "{:.2f}"), ("pannes_trouvees_par_hasard", "{:.2f}")):
+        assert f"| {' | '.join(forme.format(m[cle]).replace('.', ',') for m in methodes)} |" in texte
+    assert f"| Coût total | 40 | {' | '.join(str(m['cout']) for m in methodes)} |" in texte
+    assert r["recommandee"] is None and not any(m["limite_respectee"] for m in methodes)
+
+
+def test_les_alertes_publiees_donnent_les_comptes_publies():
+    alertes = pd.read_csv(RESULTATS / "08_alertes.csv", parse_dates=["alerte"])
+    for methode, m in resultats()["principal"]["methodes"].items():
+        a = alertes[alertes.methode == methode]
+        assert (a.classement == FAUSSE).sum() == m["fausses_alertes"]
+        assert classer_alertes(pd.DatetimeIndex(a.alerte), pannes(REGLES)).classement.tolist() == a.classement.tolist()
+
+
+def test_chaque_fausse_alerte_est_dans_une_fiche():
+    alertes = pd.read_csv(RESULTATS / "08_alertes.csv", parse_dates=["alerte"])
+    fausses = alertes[alertes.classement == FAUSSE]
+    moments = regrouper(fausses)
+    assert moments.alertes.sum() == len(fausses) == 66 and len(moments) == 19
+    texte = (RACINE / "docs" / "08_fausses_alertes.md").read_text(encoding="utf-8")
+    for fiche in moments.fiche:
+        assert (RACINE / "figures" / "08_fiches" / f"{fiche:02d}.png").exists() and f"### Fiche {fiche}\n" in texte
+
+
+def test_deux_alertes_a_plus_de_25_h_sont_deux_moments():
+    f = pd.DataFrame({"alerte": dates("05-01 00:00", "05-02 00:30", "05-03 03:00"), "methode": "règle simple"})
+    assert regrouper(f).alertes.tolist() == [2, 1]

@@ -1,0 +1,99 @@
+methode,alerte,classement,panne
+règle simple,2020-04-18 01:24:07,détectée à temps,1
+règle simple,2020-04-19 01:24:13,neutre,1
+règle simple,2020-05-13 14:44:12,fausse alerte,
+règle simple,2020-05-17 09:31:27,fausse alerte,
+règle simple,2020-05-19 23:20:26,fausse alerte,
+règle simple,2020-05-30 00:15:04,détectée à temps,2
+règle simple,2020-06-01 12:15:15,fausse alerte,
+règle simple,2020-06-03 11:06:10,fausse alerte,
+règle simple,2020-06-05 10:48:38,détectée à temps,3
+règle simple,2020-06-06 10:48:46,suite de la panne,3
+règle simple,2020-06-07 10:48:51,suite de la panne,3
+règle simple,2020-06-08 12:48:11,neutre,3
+règle simple,2020-06-18 06:19:50,fausse alerte,
+règle simple,2020-07-08 18:30:31,fausse alerte,
+règle simple,2020-07-13 03:36:02,fausse alerte,
+règle simple,2020-07-14 23:16:18,prédite,4
+règle simple,2020-07-16 00:09:05,fausse alerte,
+règle simple,2020-08-19 06:22:11,fausse alerte,
+règle simple,2020-08-23 20:25:23,fausse alerte,
+règle simple,2020-08-29 19:50:54,fausse alerte,
+carte EWMA,2020-04-18 02:00:08,détectée à temps,1
+carte EWMA,2020-04-19 02:00:14,neutre,1
+carte EWMA,2020-04-29 04:00:00,fausse alerte,
+carte EWMA,2020-05-13 15:00:04,fausse alerte,
+carte EWMA,2020-05-17 05:00:08,fausse alerte,
+carte EWMA,2020-05-18 05:00:16,fausse alerte,
+carte EWMA,2020-05-19 07:00:08,fausse alerte,
+carte EWMA,2020-05-20 07:00:13,fausse alerte,
+carte EWMA,2020-05-21 07:00:20,fausse alerte,
+carte EWMA,2020-05-23 10:00:02,fausse alerte,
+carte EWMA,2020-05-30 01:00:00,détectée à temps,2
+carte EWMA,2020-06-05 12:00:00,détectée à temps,3
+carte EWMA,2020-06-06 12:00:09,suite de la panne,3
+carte EWMA,2020-06-07 12:00:14,suite de la panne,3
+carte EWMA,2020-06-08 13:00:05,neutre,3
+carte EWMA,2020-07-08 18:00:08,fausse alerte,
+carte EWMA,2020-07-14 03:00:02,fausse alerte,
+carte EWMA,2020-07-15 03:00:11,prédite,4
+carte EWMA,2020-07-17 06:00:08,fausse alerte,
+carte EWMA,2020-07-31 02:00:09,fausse alerte,
+carte EWMA,2020-08-19 11:00:04,fausse alerte,
+carte EWMA,2020-08-23 20:00:05,fausse alerte,
+isolation_forest,2020-04-18 02:00:08,détectée à temps,1
+isolation_forest,2020-04-19 02:00:14,neutre,1
+isolation_forest,2020-04-29 04:00:00,fausse alerte,
+isolation_forest,2020-05-13 15:00:04,fausse alerte,
+isolation_forest,2020-05-17 06:00:07,fausse alerte,
+isolation_forest,2020-05-18 06:00:14,fausse alerte,
+isolation_forest,2020-05-19 07:00:08,fausse alerte,
+isolation_forest,2020-05-20 07:00:13,fausse alerte,
+isolation_forest,2020-05-21 18:00:01,fausse alerte,
+isolation_forest,2020-05-23 02:00:07,fausse alerte,
+isolation_forest,2020-05-25 03:00:08,fausse alerte,
+isolation_forest,2020-05-30 00:00:02,détectée à temps,2
+isolation_forest,2020-06-01 16:00:08,fausse alerte,
+isolation_forest,2020-06-03 12:00:01,fausse alerte,
+isolation_forest,2020-06-05 11:00:02,détectée à temps,3
+isolation_forest,2020-06-06 11:00:10,suite de la panne,3
+isolation_forest,2020-06-07 11:00:15,suite de la panne,3
+isolation_forest,2020-06-08 13:00:05,neutre,3
+isolation_forest,2020-06-12 19:00:00,fausse alerte,
+isolation_forest,2020-06-18 06:00:01,fausse alerte,
+isolation_forest,2020-06-19 06:00:10,fausse alerte,
+isolation_forest,2020-07-03 04:00:03,fausse alerte,
+isolation_forest,2020-07-06 17:00:05,fausse alerte,
+isolation_forest,2020-07-08 18:00:08,fausse alerte,
+isolation_forest,2020-07-10 18:00:05,fausse alerte,
+isolation_forest,2020-07-13 05:00:07,fausse alerte,
+isolation_forest,2020-07-15 01:00:04,prédite,4
+isolation_forest,2020-07-16 01:00:08,fausse alerte,
+isolation_forest,2020-07-17 06:00:08,fausse alerte,
+isolation_forest,2020-07-31 02:00:09,fausse alerte,
+isolation_forest,2020-08-19 14:00:08,fausse alerte,
+isolation_forest,2020-08-23 20:00:05,fausse alerte,
+isolation_forest,2020-08-29 21:00:07,fausse alerte,
+autoencodeur,2020-04-18 02:00:08,détectée à temps,1
+autoencodeur,2020-04-19 02:00:14,neutre,1
+autoencodeur,2020-04-29 04:00:00,fausse alerte,
+autoencodeur,2020-05-13 14:00:06,fausse alerte,
+autoencodeur,2020-05-17 06:00:07,fausse alerte,
+autoencodeur,2020-05-18 06:00:14,fausse alerte,
+autoencodeur,2020-05-19 07:00:08,fausse alerte,
+autoencodeur,2020-05-20 07:00:13,fausse alerte,
+autoencodeur,2020-05-23 11:00:00,fausse alerte,
+autoencodeur,2020-05-25 03:00:08,fausse alerte,
+autoencodeur,2020-05-30 00:00:02,détectée à temps,2
+autoencodeur,2020-06-01 16:00:08,fausse alerte,
+autoencodeur,2020-06-02 22:00:07,fausse alerte,
+autoencodeur,2020-06-05 11:00:02,détectée à temps,3
+autoencodeur,2020-06-06 11:00:10,suite de la panne,3
+autoencodeur,2020-06-07 11:00:15,suite de la panne,3
+autoencodeur,2020-06-08 13:00:05,neutre,3
+autoencodeur,2020-07-08 18:00:08,fausse alerte,
+autoencodeur,2020-07-13 07:00:03,fausse alerte,
+autoencodeur,2020-07-15 01:00:04,prédite,4
+autoencodeur,2020-07-16 21:00:07,fausse alerte,
+autoencodeur,2020-07-31 02:00:09,fausse alerte,
+autoencodeur,2020-08-23 21:00:04,fausse alerte,
