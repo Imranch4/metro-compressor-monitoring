@@ -1,0 +1,97 @@
+# Les services du projet. Lancement : docker compose up -d --wait
+# Tous les ports sont ouverts sur ce PC seulement (127.0.0.1).
+name: alerte-compresseur
+
+services:
+  kafka: # transporte les mesures, dans l'ordre
+    image: apache/kafka:4.4.0
+    mem_limit: 1g
+    environment:
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+      # Un seul serveur, qui joue les deux rôles de Kafka.
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLE
+      # INTERNE : pour les autres conteneurs. EXTERNE : pour les programmes du PC.
+      KAFKA_LISTENERS: INTERNE://:19092,EXTERNE://:9092,CONTROLE://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNE://kafka:19092,EXTERNE://127.0.0.1:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNE:PLAINTEXT,EXTERNE:PLAINTEXT,CONTROLE:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNE
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      # Un sujet mal écrit doit donner une erreur, pas un nouveau sujet vide.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      # Les messages restent 7 jours, le temps de réparer un service arrêté.
+      KAFKA_LOG_RETENTION_HOURS: 168
+    ports:
+      - "127.0.0.1:9092:9092"
+    volumes:
+      - kafka_donnees:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 19092"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  base: # stocke les mesures, les scores et les alertes
+    image: timescale/timescaledb:2.32.3-pg17
+    mem_limit: 1g
+    shm_size: 256m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?lancer d'abord python src/creer_env.py}
+      LECTEUR_PASSWORD: ${LECTEUR_PASSWORD:?lancer d'abord python src/creer_env.py}
+      TS_TUNE_MEMORY: 1GB
+      TS_TUNE_NUM_CPUS: "4"
+      TIMESCALEDB_TELEMETRY: "off"
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    volumes:
+      - base_donnees:/var/lib/postgresql/data
+      # Lus une seule fois, à la création de la base.
+      - ./sql/01_tables.sql:/docker-entrypoint-initdb.d/010_tables.sql:ro
+      - ./sql/02_lecteur.sql:/docker-entrypoint-initdb.d/020_lecteur.sql:ro
+    healthcheck:
+      # Par le réseau, et non par le fichier local : pendant la création des tables,
+      # la base ne répond pas encore au réseau.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  grafana: # affiche les mesures et les alertes
+    image: grafana/grafana:13.4.1
+    mem_limit: 512m
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?lancer d'abord python src/creer_env.py}
+      # Lecture sans mot de passe : la page n'est ouverte que sur ce PC.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      POSTGRES_DB: ${POSTGRES_DB}
+      LECTEUR_PASSWORD: ${LECTEUR_PASSWORD}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_donnees:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      base:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  kafka_donnees:
+  base_donnees:
+  grafana_donnees:
