@@ -1,0 +1,25 @@
+{
+  "max_par_semaine": 0.5,
+  "periodes": {
+    "apprentissage": {
+      "semaines_surveillees": 5.04,
+      "fausses_alertes_max": 2
+    },
+    "réglage": {
+      "semaines_surveillees": 3.47,
+      "fausses_alertes_max": 1
+    },
+    "test": {
+      "semaines_surveillees": 13.35,
+      "fausses_alertes_max": 6
+    }
+  },
+  "chance_par_hasard": {
+    "panne_1": 0.128,
+    "panne_2": 0.081,
+    "panne_3": 0.199,
+    "panne_4": 0.076
+  },
+  "pannes_trouvees_par_hasard": 0.48,
+  "rythme_max_si_zero_alerte_au_reglage": 0.86
+}

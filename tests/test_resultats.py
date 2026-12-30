@@ -6,6 +6,7 @@ import pandas as pd
 
 from donnees import PANNES, PERIODES
 from explorer import BLOCS
+from regles import charger_regles
 
 RACINE = Path(__file__).resolve().parent.parent
 RESULTATS = RACINE / "docs" / "resultats"
@@ -33,3 +34,15 @@ def test_le_texte_reprend_les_chiffres_calcules():
                 avant["pression_fin_charge_bar"], *avant["courant_a"].values(), *avant["part_du_temps_pct"].values()]
     absents = [c for c in chiffres if str(c).replace(".", ",") not in texte]
     assert not absents, f"Chiffres absents du texte : {absents}"
+
+
+def test_le_cahier_des_charges_reprend_les_regles():
+    texte = (RACINE / "docs" / "03_cahier_des_charges.md").read_text(encoding="utf-8")
+    b = json.loads((RESULTATS / "03_budget_alertes.json").read_text(encoding="utf-8"))
+    assert b["max_par_semaine"] == charger_regles()["fausses_alertes"]["max_par_semaine"]
+    for nom, ligne in (("réglage", "Réglage"), ("test", "Test")):
+        p = b["periodes"][nom]
+        semaines = str(p["semaines_surveillees"]).replace(".", ",")
+        assert f"| {ligne} | {semaines} | {p['fausses_alertes_max']} |" in texte
+    for chiffre in (b["pannes_trouvees_par_hasard"], b["rythme_max_si_zero_alerte_au_reglage"]):
+        assert str(chiffre).replace(".", ",") in texte

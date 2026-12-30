@@ -38,3 +38,26 @@ def trouver_figees(df: pd.DataFrame, minimum: int = FIGE_MIN_LIGNES) -> pd.DataF
     debut, fin = bornes[::2], bornes[1::2] - 1
     heures = (df.index[fin] - df.index[debut]) / pd.Timedelta(hours=1)
     return pd.DataFrame({"debut": df.index[debut], "fin": df.index[fin], "lignes": fin - debut + 1, "heures": heures})
+
+
+def lignes_surveillees(df: pd.DataFrame, regles: dict) -> np.ndarray:
+    """Vrai quand une alerte est autorisée : mesure fiable, et assez loin d'une reprise.
+
+    Une reprise est la première mesure après un trou long ou une séquence figée.
+    """
+    figee = lignes_figees(df)
+    dates = df.index.to_numpy()
+    ecart_min = np.r_[0, np.diff(dates) / np.timedelta64(1, "m")]
+    apres_figee = np.r_[False, figee[:-1] & ~figee[1:]]
+    reprise = (ecart_min > regles["alerte"]["trou_long_min"]) | apres_figee
+    # Pour chaque ligne, date de la dernière reprise (la première ligne n'en est pas une).
+    derniere = np.maximum.accumulate(np.where(reprise, np.arange(len(df)), -1))
+    depuis_min = (dates - dates[np.maximum(derniere, 0)]) / np.timedelta64(1, "m")
+    en_attente = (derniere >= 0) & (depuis_min < regles["alerte"]["attente_apres_reprise_min"])
+    return ~figee & ~en_attente
+
+
+def heures(df: pd.DataFrame, garder: np.ndarray) -> float:
+    """Durée couverte par les lignes gardées, sans compter les trous."""
+    duree_s = np.r_[np.diff(df.index) / np.timedelta64(1, "s"), 0]
+    return float(np.where(garder & (duree_s <= TROU_MIN_S), duree_s, 0).sum() / 3600)
