@@ -1,0 +1,87 @@
+{
+  "mesures_envoyees": 242779,
+  "duree_s": 105,
+  "coupures": [
+    {
+      "part_du_flux": 0.1,
+      "services": [
+        "service"
+      ],
+      "reprise_s": 9.1
+    },
+    {
+      "part_du_flux": 0.3,
+      "services": [
+        "kafka"
+      ],
+      "reprise_s": 17.8
+    },
+    {
+      "part_du_flux": 0.5,
+      "services": [
+        "base"
+      ],
+      "reprise_s": 9.0
+    },
+    {
+      "part_du_flux": 0.7,
+      "services": [
+        "service"
+      ],
+      "reprise_s": 7.7
+    },
+    {
+      "part_du_flux": 0.85,
+      "services": [
+        "service",
+        "kafka",
+        "base"
+      ],
+      "reprise_s": 23.3
+    }
+  ],
+  "messages_abimes": 5,
+  "messages_refuses": 5,
+  "mesures_renvoyees": 5000,
+  "messages_kafka": 247784,
+  "tables": {
+    "mesures": {
+      "attendues": 242779,
+      "en_base": 242779,
+      "perdues": 0,
+      "en_trop": 0,
+      "doubles": 0,
+      "differentes": 0
+    },
+    "scores": {
+      "attendues": 33496,
+      "en_base": 33496,
+      "perdues": 0,
+      "en_trop": 0,
+      "doubles": 0,
+      "differentes": 0
+    },
+    "alertes": {
+      "attendues": 51,
+      "en_base": 51,
+      "perdues": 0,
+      "en_trop": 0,
+      "doubles": 0,
+      "differentes": 0
+    },
+    "heures": {
+      "attendues": 619,
+      "en_base": 619,
+      "perdues": 0,
+      "en_trop": 0,
+      "doubles": 0,
+      "differentes": 0
+    }
+  },
+  "alertes_par_methode": {
+    "autoencodeur": 15,
+    "carte EWMA": 11,
+    "isolation_forest": 15,
+    "règle simple": 10
+  }
+}

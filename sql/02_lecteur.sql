@@ -3,4 +3,4 @@
 \getenv mot_de_passe LECTEUR_PASSWORD
 CREATE ROLE lecteur LOGIN PASSWORD :'mot_de_passe';
 GRANT USAGE ON SCHEMA public TO lecteur;
-GRANT SELECT ON mesures, scores, alertes, heures TO lecteur;
+GRANT SELECT ON mesures, scores, alertes, heures, refus TO lecteur;

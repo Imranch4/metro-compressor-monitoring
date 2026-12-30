@@ -137,9 +137,11 @@ def test_lire_un_message():
     assert m["ts"] == datetime(2020, 6, 5, 9, tzinfo=timezone.utc) and m["analogiques"] == [1.5] * 7 and m["numeriques"] == [1] * 8
 
 
-@pytest.mark.parametrize("mauvais", [b"pas du json", un_message(TP2=None), un_message(TP2="abc"), un_message(ts="2020-06-05T09:00:00"), b"[1, 2]"])
+@pytest.mark.parametrize("mauvais", [b"pas du json", un_message(TP2=None), un_message(TP2="abc"), un_message(ts="2020-06-05T09:00:00"), b"[1, 2]",
+                                     un_message(TP2=float("inf")), un_message(TP2=float("nan")), un_message(COMP=7), un_message(COMP=1e400),
+                                     un_message(ts="2027-06-05T09:00:00+00:00"), un_message(train="a'b")])
 def test_un_message_abime_est_refuse(mauvais):
-    with pytest.raises((ValueError, KeyError, TypeError)):
+    with pytest.raises((ValueError, KeyError, TypeError, OverflowError)):
         lire_message(mauvais)
 
 
@@ -171,8 +173,9 @@ class FausseBase:
 def test_un_paquet_est_ecrit_avec_son_marque_page(modeles):
     base, traitement = FausseBase(), Traitement(modeles, "mesures")
     refuses = traitement.traiter([(7, un_message()), (8, b"abime"), (9, un_message(ts="2020-06-05T09:00:10+00:00"))], base)
-    assert len(refuses) == 1 and refuses[0].startswith("message 8")
+    assert [r[:3] for r in refuses] == [("mesures", 0, 8)]
     tables = [t for t, _ in base.ecrits]
+    assert ("refus", refuses[0]) in base.ecrits  # le refus est gardé dans la même transaction
     assert tables.count("mesures") == 2 and tables[-1] == "reprise"
     assert base.ecrits[-1][1][2] == 10 == traitement.prochain
 

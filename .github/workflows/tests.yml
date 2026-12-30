@@ -18,3 +18,21 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements.txt
       - run: pytest -q
+
+  fiabilite: # tue Kafka, la base et le service pendant un flux de mesures inventées
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - run: python src/creer_env.py
+      - run: python src/donnees_inventees.py
+      - run: docker compose up -d --wait kafka base service
+      - run: python src/prouver_fiabilite.py --inventees
+      - if: failure()
+        run: docker compose logs --tail 100

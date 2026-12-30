@@ -40,8 +40,12 @@ class Resultat:
 
 
 def charger_modeles() -> dict:
-    """Modèles entraînés par src/entrainer_modeles.py : modèle et référence de chacun."""
-    return {m: joblib.load(RACINE / "modeles" / f"{m}.joblib") for m in MODELES}
+    """Modèles entraînés par src/entrainer_modeles.py : modèle et référence de chacun.
+
+    Sans modèle entraîné, le détecteur fonctionne avec les deux méthodes simples.
+    """
+    fichiers = {m: RACINE / "modeles" / f"{m}.joblib" for m in MODELES}
+    return {m: joblib.load(f) for m, f in fichiers.items() if f.exists()}
 
 
 class Detecteur:
@@ -128,7 +132,7 @@ class Detecteur:
         self.regle.suivi, self.regle.repos = SuiviCycles(**etat["cycles"]), etat["repos"]
         self.carte.historique = [[h, x[-1]] for h, x in heures]
         for m, suivi in self.modeles.items():
-            for c in CHAMPS_MODELE:
+            for c in CHAMPS_MODELE if m in etat["modeles"] else ():  # un modèle ajouté depuis part de zéro
                 setattr(suivi, c, etat["modeles"][m][c])
             suivi.normaliseur.historique = [[h, np.array(x)] for h, x in heures] if suivi.normaliseur.jours else []
         self.derniere_alerte, self.ecrits = etat["derniere_alerte"], etat["ecrits"]

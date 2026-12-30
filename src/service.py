@@ -15,10 +15,12 @@ from psycopg.rows import dict_row
 
 from detection import charger_modeles
 from ecriture import Traitement
-from services import KAFKA, SUJET, connexion_base, creer_sujet
+from regles import SIMPLES
+from services import CLIENT_KAFKA, SUJET, connexion_base, creer_sujet
 
 PAQUET = 1000  # messages traités ensemble quand il y a du retard ; en direct, un seul à la fois
-SILENCE_MAX_S = 30  # sans nouvelle de la boucle pendant ce temps, le service se déclare en panne
+SILENCE_MAX_S = 15  # sans nouvelle de Kafka et de la base pendant ce temps, le service se déclare en panne
+CONTROLE_S = 5  # quand rien n'arrive, vérifier que Kafka et la base répondent encore
 journal = logging.getLogger("uvicorn.error")
 
 
@@ -29,21 +31,26 @@ class Boucle(threading.Thread):
         super().__init__(daemon=True, name="boucle")
         self.arret = threading.Event()
         self.dernier_signe, self.traites, self.refuses, self.retard = 0.0, 0, 0, None
+        self.methodes = []
 
     def run(self) -> None:
-        traitement = Traitement(charger_modeles(), SUJET)
+        modeles = charger_modeles()
+        self.methodes = [*SIMPLES, *modeles]
+        journal.info("Méthodes : %s", ", ".join(self.methodes))
+        traitement = Traitement(modeles, SUJET)
         while not self.arret.is_set():
             try:
                 self.lire(traitement)
-            except (KafkaException, psycopg.Error) as e:
-                journal.warning("Interruption, nouvel essai dans 2 s : %s", e)
-                self.arret.wait(2)
+            except (KafkaException, psycopg.Error, TimeoutError) as e:
+                journal.warning("Interruption, nouvel essai dans 2 s : %s", e or "Kafka ne répond pas")
+            except Exception:  # erreur imprévue : elle est écrite en entier, et le service ne meurt pas en silence
+                journal.exception("Erreur imprévue, nouvel essai dans 2 s")
+            self.arret.wait(2)
 
     def lire(self, traitement: Traitement) -> None:
         """Reprend au marque-page de la base, puis traite les messages jusqu'à l'arrêt ou une erreur."""
         creer_sujet()
-        lecture = Consumer({"bootstrap.servers": KAFKA, "group.id": "calcul", "enable.auto.commit": False,
-                            "auto.offset.reset": "error"})
+        lecture = Consumer(CLIENT_KAFKA | {"group.id": "calcul", "enable.auto.commit": False, "auto.offset.reset": "error"})
         try:
             with connexion_base() as cx:
                 depart = traitement.reprendre(cx)
@@ -58,12 +65,18 @@ class Boucle(threading.Thread):
                         if m.error():
                             raise KafkaException(m.error())
                     if paquet:
-                        for refus in traitement.traiter([(m.offset(), m.value()) for m in paquet], cx):
+                        for _, _, numero, raison, _ in traitement.traiter([(m.offset(), m.value()) for m in paquet], cx):
                             self.refuses += 1
-                            journal.warning("Refusé, %s", refus)
+                            journal.warning("Message %s refusé : %s", numero, raison)
                         self.traites += len(paquet)
-                    fin = lecture.get_watermark_offsets(ou, cached=True)[1]
-                    self.retard = max(0, fin - traitement.prochain) if fin >= 0 else None
+                        fin = lecture.get_watermark_offsets(ou, cached=True)[1]
+                    elif time.monotonic() - self.dernier_signe < CONTROLE_S:
+                        continue
+                    else:  # ces deux questions donnent une erreur si Kafka ou la base ne répond plus
+                        fin = lecture.get_watermark_offsets(ou, timeout=5)[1]
+                        cx.execute("SELECT 1")
+                        cx.commit()
+                    self.retard = max(0, fin - traitement.prochain)
                     self.dernier_signe = time.monotonic()
         finally:
             lecture.close()
@@ -92,7 +105,7 @@ def sante() -> dict:
     b = app.state.boucle
     if not b.is_alive() or time.monotonic() - b.dernier_signe > SILENCE_MAX_S:
         raise HTTPException(503, "Le calcul est arrêté ou attend Kafka ou la base.")
-    return {"etat": "ok", "messages_traites": b.traites, "messages_refuses": b.refuses, "messages_en_attente": b.retard}
+    return {"etat": "ok", "methodes": b.methodes, "messages_traites": b.traites, "messages_refuses": b.refuses, "messages_en_attente": b.retard}
 
 
 @app.get("/trains/{train}")
