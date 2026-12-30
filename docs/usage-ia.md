@@ -2,7 +2,7 @@
 
 Ce projet est réalisé avec un assistant de programmation par IA. Ce journal dit, étape par étape, qui a fait quoi.
 
-Trois parties sont réservées à l'auteur du projet : écrire la règle simple de détection, choisir et justifier les seuils, analyser à la main les fausses alertes. L'assistant y donne le but et des indices, puis corrige.
+Au départ, trois parties étaient réservées à l'auteur du projet : écrire la règle simple de détection, choisir et justifier les seuils, analyser à la main les fausses alertes. Les deux premières ont finalement été confiées à l'assistant, à la demande de l'auteur. La troisième lui reste réservée.
 
 | Étape | Fait par l'assistant | Fait par l'auteur |
 |---|---|---|
@@ -12,3 +12,4 @@ Trois parties sont réservées à l'auteur du projet : écrire la règle simple 
 | 3. Cahier des charges | Proposition des règles, code qui juge les alertes, tests, schéma, texte, commit | Choix de la limite de fausses alertes, du coût d'une panne manquée et du sort des jours suspects |
 | 4. Architecture | Schéma, Docker Compose, tables de la base, vérification des services, tests, texte, commit | Choix des outils et du rôle de chacun : Kafka transporte, TimescaleDB stocke, FastAPI calcule, Grafana affiche |
 | 5. Signal | Suivi des cycles, contrôle avec SciPy, figure, tests, texte, commit | Choix des trois mesures à suivre : durée des cycles, temps de marche, vitesse de baisse de la pression |
+| 6. Méthodes simples | Règle simple, carte EWMA, choix des seuils par une procédure automatique, tests, figure, texte, commit | Choix des deux méthodes, limite de fausses alertes et coûts qui guident le réglage, décision de confier la règle à l'assistant |

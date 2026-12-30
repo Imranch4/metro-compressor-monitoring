@@ -61,3 +61,26 @@ def heures(df: pd.DataFrame, garder: np.ndarray) -> float:
     """Durée couverte par les lignes gardées, sans compter les trous."""
     duree_s = np.r_[np.diff(df.index) / np.timedelta64(1, "s"), 0]
     return float(np.where(garder & (duree_s <= TROU_MIN_S), duree_s, 0).sum() / 3600)
+
+
+class Surveillance:
+    """Dit, mesure par mesure, si une alerte est autorisée.
+
+    Même règle que `lignes_surveillees`, mais sans connaître la suite : une séquence
+    figée n'est reconnue qu'à sa 30e ligne identique.
+    """
+
+    def __init__(self, regles: dict):
+        self.trou_long_s = regles["alerte"]["trou_long_min"] * 60
+        self.attente_s = regles["alerte"]["attente_apres_reprise_min"] * 60
+        self.dernier, self.reprise, self.valeurs, self.repetitions = None, None, None, 0
+
+    def ajouter(self, t: float, analogiques: list) -> bool:
+        identique = analogiques == self.valeurs
+        fin_figee = not identique and self.repetitions >= FIGE_MIN_LIGNES
+        if fin_figee or (self.dernier is not None and t - self.dernier > self.trou_long_s):
+            self.reprise = t
+        self.repetitions = self.repetitions + 1 if identique else 1
+        self.dernier, self.valeurs = t, analogiques
+        en_attente = self.reprise is not None and t - self.reprise < self.attente_s
+        return self.repetitions < FIGE_MIN_LIGNES and not en_attente
