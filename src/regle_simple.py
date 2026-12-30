@@ -26,6 +26,11 @@ def doit_sonner(m: Mesures, seuils: dict) -> bool:
     return ne_s_arrete_plus or repos_trop_courts
 
 
+def score(m: Mesures, seuils: dict) -> float:
+    """À quelle distance du seuil se trouve le signe le plus fort : la règle sonne au-dessus de 1."""
+    return max(m.remplissage_en_cours / seuils["remplissage_en_cours_max_min"], seuils["repos_min_min"] / max(m.repos))
+
+
 class SuiviRegle:
     """Prépare les mesures de la règle, une ligne à la fois, comme en temps réel."""
 

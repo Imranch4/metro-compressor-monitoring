@@ -69,7 +69,10 @@ class CarteEWMA:
         finie = self.parts.ajouter(t, en_charge, fiable)
         if finie:
             self.ajouter_heure(*finie)
-        return self.score if self.jugee == self.parts.heure - 1 else None
+        return self.score_valable(self.parts.heure)
+
+    def score_valable(self, heure_en_cours: int) -> float | None:
+        return self.score if self.jugee == heure_en_cours - 1 else None
 
     def ajouter_heure(self, heure: int, part: float) -> float | None:
         """Compare l'heure finie à la référence, qui ne contient que des heures passées."""

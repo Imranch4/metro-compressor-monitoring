@@ -39,7 +39,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 6. Méthodes simples : règle et carte de contrôle EWMA ([détails](docs/06_methodes_simples.md))
 - [x] 7. Modèles : Isolation Forest et autoencodeur ([détails](docs/07_modeles.md))
 - [x] 8. Évaluation ([détails](docs/08_evaluation.md), [analyse des fausses alertes](docs/08_fausses_alertes.md))
-- [ ] 9. Temps réel
+- [x] 9. Temps réel : rejeu dans Kafka et service FastAPI ([détails](docs/09_temps_reel.md))
 - [ ] 10. Fiabilité
 - [ ] 11. Démonstration
 - [ ] 12. Documentation
@@ -92,12 +92,28 @@ Pour juger les quatre méthodes sur la période de test, puis les rejouer mesure
 .venv\Scripts\python src\signes_de_fuite.py
 ```
 
-Pour lancer Kafka, TimescaleDB et Grafana (Docker Desktop doit être démarré) :
+Pour lancer Kafka, TimescaleDB, Grafana et le service de calcul (Docker Desktop doit être démarré, et les modèles entraînés) :
 
 ```powershell
 .venv\Scripts\python src\creer_env.py
 docker compose up -d --wait
 .venv\Scripts\python src\verifier_services.py
+```
+
+Pour rejouer le début de la panne 3, 200 fois plus vite qu'en vrai, puis voir les alertes sur http://127.0.0.1:8000/trains/demo/alertes :
+
+```powershell
+.venv\Scripts\python src\rejeu.py --du "2020-06-01" --au "2020-06-05 09:00" --vitesse 0 --train demo
+.venv\Scripts\python src\rejeu.py --du "2020-06-05 09:00" --au "2020-06-05 13:00" --vitesse 200 --train demo
+```
+
+Cet exemple ne connaît que quatre jours de mesures. Certaines alertes peuvent donc tomber à une autre heure que dans l'étude, qui compare à 28 jours.
+
+Pour refaire la mesure du délai et la comparaison avec l'étude (environ 7 minutes, efface les résultats du rejeu précédent) :
+
+```powershell
+.venv\Scripts\python src\remettre_a_zero.py --oui
+.venv\Scripts\python src\mesurer_direct.py
 ```
 
 Pour tout arrêter sans perdre les données : `docker compose down`.

@@ -63,6 +63,34 @@ services:
       timeout: 3s
       retries: 20
 
+  service: # lit Kafka, calcule les scores, écrit dans la base
+    build: .
+    image: alerte-compresseur-service:1.0
+    mem_limit: 1g
+    environment:
+      KAFKA_SERVEUR: kafka:19092
+      POSTGRES_HOST: base
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?lancer d'abord python src/creer_env.py}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Les modèles entraînés sur ce PC (src/entrainer_modeles.py), en lecture seule.
+      - ./modeles:/app/modeles:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+      base:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/sante', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 6
+
   grafana: # affiche les mesures et les alertes
     image: grafana/grafana:13.4.1
     mem_limit: 512m

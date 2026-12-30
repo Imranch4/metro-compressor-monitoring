@@ -1,0 +1,62 @@
+{
+  "debit": {
+    "mesures": 890447,
+    "mesures_par_seconde": 5890
+  },
+  "delai": {
+    "vitesse": 200,
+    "mesures": 1453,
+    "mesures_par_seconde": 20.2,
+    "duree_s": 72.0,
+    "delai_mesure_s": {
+      "mediane": 0.068,
+      "95_pct": 0.109,
+      "maximum": 0.185
+    },
+    "delai_alerte_s": {
+      "règle simple": 0.098,
+      "autoencodeur": 0.041,
+      "isolation_forest": 0.041,
+      "carte EWMA": 0.075
+    }
+  },
+  "comparaison": {
+    "mesures_du_fichier": 1516948,
+    "mesures_en_base": 1516948,
+    "mesures_identiques": true,
+    "methodes": {
+      "règle simple": {
+        "lignes_en_base": 62307,
+        "mesures_avec_score": 1429871,
+        "mesures_sans_accord": 0,
+        "ecart_max": 0.0,
+        "alertes": 29,
+        "alertes_identiques": true
+      },
+      "carte EWMA": {
+        "lignes_en_base": 4010,
+        "mesures_avec_score": 1360201,
+        "mesures_sans_accord": 0,
+        "ecart_max": 3.552713678800501e-15,
+        "alertes": 33,
+        "alertes_identiques": true
+      },
+      "isolation_forest": {
+        "lignes_en_base": 4058,
+        "mesures_avec_score": 1377096,
+        "mesures_sans_accord": 0,
+        "ecart_max": 1.1102230246251565e-16,
+        "alertes": 46,
+        "alertes_identiques": true
+      },
+      "autoencodeur": {
+        "lignes_en_base": 4010,
+        "mesures_avec_score": 1360201,
+        "mesures_sans_accord": 0,
+        "ecart_max": 7.771561172376096e-16,
+        "alertes": 29,
+        "alertes_identiques": true
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@
 4. **TimescaleDB** stocke les mesures, les scores et les alertes.
 5. **Grafana** lit la base et affiche les courbes et les alertes.
 
-Kafka, TimescaleDB et Grafana sont prêts dans [docker-compose.yml](../docker-compose.yml). Le rejeu et le service FastAPI seront ajoutés à l'étape « Temps réel ».
+Les quatre services démarrent avec [docker-compose.yml](../docker-compose.yml). Le rejeu et le service de calcul sont décrits dans la page [Temps réel](09_temps_reel.md).
 
 ## Les choix importants
 
@@ -21,11 +21,11 @@ Un service peut s'arrêter entre la lecture d'une mesure et son écriture. Deux 
 - **Un marque-page dans la base.** Le service écrit la mesure, le score, l'alerte et le numéro du prochain message dans une seule **transaction** : tout est enregistré, ou rien. Au redémarrage, il reprend au numéro noté.
 - **Une clé unique.** Une mesure est identifiée par le train et sa date. Si elle arrive deux fois, la base ignore la seconde.
 
-La mémoire des méthodes (par exemple la moyenne en cours) est enregistrée avec le marque-page. Sans elle, le calcul repartirait de zéro et les scores seraient différents.
+La mémoire des méthodes est enregistrée dans la même transaction : la mémoire courte (par exemple la moyenne en cours) avec le marque-page, et les 28 derniers jours dans la table `heures`. Sans elle, le calcul repartirait de zéro et les scores seraient différents.
 
 ### Le même code pour l'étude et le temps réel
 
-Les fonctions de détection sont écrites une seule fois. L'étude sur tout le fichier et le service en direct les appellent toutes les deux. L'étape « Temps réel » vérifiera que les scores sont identiques.
+Les fonctions de détection sont écrites une seule fois. L'étude sur tout le fichier et le service en direct les appellent toutes les deux. La page [Temps réel](09_temps_reel.md) vérifie que les scores sont identiques.
 
 ### Un seul couloir dans Kafka
 
@@ -42,11 +42,12 @@ Kafka garantit l'ordre à l'intérieur d'une **partition**, un couloir de messag
 | Table | Contenu | Clé unique |
 |---|---|---|
 | `mesures` | Les 15 capteurs, l'heure d'envoi et l'heure d'écriture | train, date |
-| `scores` | Score, seuil et statut de chaque méthode | train, méthode, date |
+| `scores` | Score, seuil et statut de chaque méthode, écrits seulement quand ils changent | train, méthode, date |
 | `alertes` | Les alertes et les capteurs responsables | train, méthode, date |
+| `heures` | Chaque heure résumée en 15 nombres | train, heure |
 | `reprise` | Le marque-page et la mémoire des méthodes | sujet, partition |
 
-`mesures` et `scores` sont des **hypertables** : TimescaleDB les découpe en morceaux de 7 jours pour lire vite une période. L'heure d'envoi et l'heure d'écriture serviront à mesurer le délai d'une alerte. Le fichier d'origine ne donne pas de fuseau horaire : ses dates sont rangées en UTC, l'heure de référence mondiale.
+`mesures` et `scores` sont des **hypertables** : TimescaleDB les découpe en morceaux de 7 jours pour lire vite une période. Le fichier d'origine ne donne pas de fuseau horaire : ses dates sont rangées en UTC, l'heure de référence mondiale.
 
 ## Ce qui a été vérifié
 
