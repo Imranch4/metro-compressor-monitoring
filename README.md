@@ -29,7 +29,7 @@ Les données sont séparées par dates :
 ## Avancement
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
-- [ ] 1. Comprendre le compresseur
+- [x] 1. Comprendre le compresseur ([détails](docs/01_comprendre_le_compresseur.md))
 - [ ] 2. Explorer les données
 - [ ] 3. Cahier des charges
 - [ ] 4. Architecture

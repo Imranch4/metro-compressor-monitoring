@@ -7,3 +7,4 @@ Trois parties sont réservées à l'auteur du projet : écrire la règle simple 
 | Étape | Fait par l'assistant | Fait par l'auteur |
 |---|---|---|
 | 0. Préparation | Dossiers, fichiers de configuration, tests, mesure de la mémoire, textes, commit | Sujet, question, choix des données et des outils, règles d'évaluation, création du dépôt GitHub |
+| 1. Comprendre le compresseur | Recherche et lecture des sources, page d'explication, schéma, tests, commit | Choix de l'article de référence (Davari et al., 2021) |
