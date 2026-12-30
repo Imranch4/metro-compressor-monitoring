@@ -1,0 +1,3 @@
+# En plus de requirements.txt, pour entraîner les modèles et comparer les essais.
+-r requirements.txt
+mlflow==3.19.0

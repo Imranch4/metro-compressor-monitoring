@@ -1,4 +1,4 @@
-# Réglages des deux méthodes simples. Les valeurs marquées « choisi » sortent de
+# Réglages des quatre méthodes. Pour les deux méthodes simples, les valeurs marquées « choisi » sortent de
 # src/regler_methodes.py, qui n'utilise que la période du 16 mars au 16 avril 2020.
 # Un test vérifie qu'elles sont identiques à docs/resultats/06_reglage.json.
 
@@ -17,3 +17,16 @@ carte_ewma:
   jours_reference: 28
   # Choisi : la carte sonne au-dessus de 15 fois l'écart habituel.
   limite: 15
+
+# Les deux modèles d'IA. Valeurs choisies par src/entrainer_modeles.py, sur la même période,
+# et vérifiées par un test avec docs/resultats/07_modeles.json. Le lissage et le nombre de
+# mesures par heure sont ceux de la carte EWMA.
+isolation_forest:
+  heures_par_arbre: 64
+  jours_reference: fixe
+  seuil: 0.5539
+
+autoencodeur:
+  nombres_au_centre: 2
+  jours_reference: 28
+  seuil: 0.6277

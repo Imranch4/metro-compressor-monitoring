@@ -1,0 +1,329 @@
+{
+  "isolation_forest": {
+    "choisi": {
+      "parametres": {
+        "heures_par_arbre": 64,
+        "jours_reference": "fixe",
+        "graine": 0,
+        "heures_apprises": 852
+      },
+      "seuil": 0.5539,
+      "sonne_des_pct": 19.0,
+      "alertes": {
+        "apprentissage": 8,
+        "réglage": 1,
+        "jours suspects": 4
+      },
+      "suivi": {}
+    },
+    "variantes": [
+      {
+        "parametres": {
+          "heures_par_arbre": 64,
+          "jours_reference": "fixe",
+          "graine": 0,
+          "heures_apprises": 852
+        },
+        "seuil": 0.5539,
+        "sonne_des_pct": 19.0,
+        "alertes": {
+          "apprentissage": 8,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {}
+      },
+      {
+        "parametres": {
+          "heures_par_arbre": 256,
+          "jours_reference": "fixe",
+          "graine": 0,
+          "heures_apprises": 852
+        },
+        "seuil": 0.5509,
+        "sonne_des_pct": 21.0,
+        "alertes": {
+          "apprentissage": 4,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {}
+      },
+      {
+        "parametres": {
+          "heures_par_arbre": 64,
+          "jours_reference": 28,
+          "graine": 0,
+          "heures_apprises": 804
+        },
+        "seuil": 0.5022,
+        "sonne_des_pct": 26.0,
+        "alertes": {
+          "apprentissage": 18,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {}
+      },
+      {
+        "parametres": {
+          "heures_par_arbre": 256,
+          "jours_reference": 28,
+          "graine": 0,
+          "heures_apprises": 804
+        },
+        "seuil": 0.5023,
+        "sonne_des_pct": 32.0,
+        "alertes": {
+          "apprentissage": 8,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {}
+      }
+    ],
+    "autres_graines": [
+      {
+        "parametres": {
+          "heures_par_arbre": 64,
+          "jours_reference": "fixe",
+          "graine": 1,
+          "heures_apprises": 852
+        },
+        "seuil": 0.5617,
+        "sonne_des_pct": 20.0,
+        "alertes": {
+          "apprentissage": 8,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {}
+      },
+      {
+        "parametres": {
+          "heures_par_arbre": 64,
+          "jours_reference": "fixe",
+          "graine": 2,
+          "heures_apprises": 852
+        },
+        "seuil": 0.563,
+        "sonne_des_pct": 19.0,
+        "alertes": {
+          "apprentissage": 8,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {}
+      },
+      {
+        "parametres": {
+          "heures_par_arbre": 64,
+          "jours_reference": "fixe",
+          "graine": 3,
+          "heures_apprises": 852
+        },
+        "seuil": 0.5687,
+        "sonne_des_pct": 19.0,
+        "alertes": {
+          "apprentissage": 8,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {}
+      },
+      {
+        "parametres": {
+          "heures_par_arbre": 64,
+          "jours_reference": "fixe",
+          "graine": 4,
+          "heures_apprises": 852
+        },
+        "seuil": 0.5636,
+        "sonne_des_pct": 21.0,
+        "alertes": {
+          "apprentissage": 8,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {}
+      }
+    ]
+  },
+  "autoencodeur": {
+    "choisi": {
+      "parametres": {
+        "nombres_au_centre": 2,
+        "jours_reference": 28,
+        "graine": 0,
+        "heures_apprises": 804
+      },
+      "seuil": 0.6277,
+      "sonne_des_pct": 35.0,
+      "alertes": {
+        "apprentissage": 2,
+        "réglage": 1,
+        "jours suspects": 3
+      },
+      "suivi": {
+        "erreur_controle": 0.39272022112157584,
+        "passages": 377
+      }
+    },
+    "variantes": [
+      {
+        "parametres": {
+          "nombres_au_centre": 2,
+          "jours_reference": "fixe",
+          "graine": 0,
+          "heures_apprises": 852
+        },
+        "seuil": 0.7893,
+        "sonne_des_pct": 37.0,
+        "alertes": {
+          "apprentissage": 1,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {
+          "erreur_controle": 0.2050736592185763,
+          "passages": 477
+        }
+      },
+      {
+        "parametres": {
+          "nombres_au_centre": 4,
+          "jours_reference": "fixe",
+          "graine": 0,
+          "heures_apprises": 852
+        },
+        "seuil": 0.7679,
+        "sonne_des_pct": 39.0,
+        "alertes": {
+          "apprentissage": 1,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {
+          "erreur_controle": 0.11752402286447791,
+          "passages": 574
+        }
+      },
+      {
+        "parametres": {
+          "nombres_au_centre": 2,
+          "jours_reference": 28,
+          "graine": 0,
+          "heures_apprises": 804
+        },
+        "seuil": 0.6277,
+        "sonne_des_pct": 35.0,
+        "alertes": {
+          "apprentissage": 2,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {
+          "erreur_controle": 0.39272022112157584,
+          "passages": 377
+        }
+      },
+      {
+        "parametres": {
+          "nombres_au_centre": 4,
+          "jours_reference": 28,
+          "graine": 0,
+          "heures_apprises": 804
+        },
+        "seuil": 0.537,
+        "sonne_des_pct": 37.0,
+        "alertes": {
+          "apprentissage": 1,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {
+          "erreur_controle": 0.2573066907597132,
+          "passages": 600
+        }
+      }
+    ],
+    "autres_graines": [
+      {
+        "parametres": {
+          "nombres_au_centre": 2,
+          "jours_reference": 28,
+          "graine": 1,
+          "heures_apprises": 804
+        },
+        "seuil": 0.6274,
+        "sonne_des_pct": 34.0,
+        "alertes": {
+          "apprentissage": 2,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {
+          "erreur_controle": 0.39400284812393044,
+          "passages": 423
+        }
+      },
+      {
+        "parametres": {
+          "nombres_au_centre": 2,
+          "jours_reference": 28,
+          "graine": 2,
+          "heures_apprises": 804
+        },
+        "seuil": 0.6218,
+        "sonne_des_pct": 34.0,
+        "alertes": {
+          "apprentissage": 2,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {
+          "erreur_controle": 0.3890183614887628,
+          "passages": 471
+        }
+      },
+      {
+        "parametres": {
+          "nombres_au_centre": 2,
+          "jours_reference": 28,
+          "graine": 3,
+          "heures_apprises": 804
+        },
+        "seuil": 0.6217,
+        "sonne_des_pct": 33.0,
+        "alertes": {
+          "apprentissage": 3,
+          "réglage": 1,
+          "jours suspects": 4
+        },
+        "suivi": {
+          "erreur_controle": 0.3914608020580013,
+          "passages": 433
+        }
+      },
+      {
+        "parametres": {
+          "nombres_au_centre": 2,
+          "jours_reference": 28,
+          "graine": 4,
+          "heures_apprises": 804
+        },
+        "seuil": 0.6311,
+        "sonne_des_pct": 35.0,
+        "alertes": {
+          "apprentissage": 2,
+          "réglage": 1,
+          "jours suspects": 3
+        },
+        "suivi": {
+          "erreur_controle": 0.39078387741829357,
+          "passages": 374
+        }
+      }
+    ]
+  }
+}

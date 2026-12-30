@@ -1,10 +1,14 @@
+# PyTorch en version processeur seulement : pas besoin de carte graphique, et bien plus léger.
+--extra-index-url https://download.pytorch.org/whl/cpu
 confluent-kafka==2.16.2
 matplotlib==3.11.2
 numpy==2.6.0
 pandas==3.1.2
 psycopg[binary]==3.3.11
-pyarrow==27.0.0
+pyarrow==26.0.1
 pytest==9.2.0
 python-dotenv==1.2.5
 PyYAML==6.0.5
+scikit-learn==1.10.0
 scipy==1.18.1
+torch==2.16.0

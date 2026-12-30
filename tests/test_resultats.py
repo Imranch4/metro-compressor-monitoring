@@ -6,6 +6,7 @@ import pandas as pd
 
 from donnees import PANNES, PERIODES
 from explorer import BLOCS
+from figure_modeles import sonne_des
 from regles import charger_regles
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -71,3 +72,22 @@ def test_la_page_des_methodes_reprend_les_chiffres():
         assert f"| {ligne} | {r['permises'][nom]} | {regle} | {carte} |" in texte.replace("**", "")
     for essai in r["carte_ewma"]["essais"]:
         assert f"{essai['sonne_au_dessus_de_pct']:.2f} %".replace(".", ",") in texte
+
+
+def test_la_page_des_modeles_reprend_les_chiffres():
+    texte = (RACINE / "docs" / "07_modeles.md").read_text(encoding="utf-8").replace("**", "")
+    r = json.loads((RESULTATS / "07_modeles.json").read_text(encoding="utf-8"))
+    simples = json.loads((RESULTATS / "06_reglage.json").read_text(encoding="utf-8"))["alertes"].values()
+    for nom, ligne in (("réglage", "| Réglage | 1 |"), ("apprentissage", "| Apprentissage | 2 |"),
+                       ("jours suspects", "| Jours suspects, comptés à part | |")):
+        comptes = [s[nom] for s in simples] + [r[m]["choisi"]["alertes"][nom] for m in ("isolation_forest", "autoencodeur")]
+        assert f"{ligne} {' | '.join(map(str, comptes))} |" in texte
+    niveaux = [f"{v:g} %".replace(".", ",") for v in sonne_des().values()]
+    assert f"| Sonne au-dessus de | | {' | '.join(niveaux)} |" in texte
+    for methode, nom, reglage in (("isolation_forest", "Isolation Forest", "{} heures par arbre"),
+                                  ("autoencodeur", "Autoencodeur", "{} nombres au centre")):
+        for v in r[methode]["variantes"]:
+            valeur, jours, _, heures = v["parametres"].values()
+            reference = "février à mi-mars, fixe" if jours == "fixe" else f"{jours} derniers jours"
+            assert f"| {nom} | {reference} | {reglage.format(valeur)} | {v['sonne_des_pct']:g} %" in texte
+        assert f"{r[methode]['choisi']['parametres']['heures_apprises']} heures" in texte
