@@ -1,0 +1,19 @@
+# Réglages des deux méthodes simples. Les valeurs marquées « choisi » sortent de
+# src/regler_methodes.py, qui n'utilise que la période du 16 mars au 16 avril 2020.
+# Un test vérifie qu'elles sont identiques à docs/resultats/06_reglage.json.
+
+regle_simple:
+  # Choisi : le remplissage dure depuis plus d'une heure (2 minutes d'habitude).
+  remplissage_en_cours_max_min: 60
+  # Choisi : les 5 derniers repos durent tous moins de 11 minutes (environ 25 d'habitude).
+  repos_min_min: 11
+
+carte_ewma:
+  # Fixé avant le réglage : poids de la dernière heure dans la moyenne.
+  lissage: 0.3
+  # Fixé avant le réglage : une heure compte si elle a au moins 30 minutes de mesures fiables.
+  mesures_min_par_heure: 180
+  # Choisi : la référence est calculée sur les 28 derniers jours.
+  jours_reference: 28
+  # Choisi : la carte sonne au-dessus de 15 fois l'écart habituel.
+  limite: 15

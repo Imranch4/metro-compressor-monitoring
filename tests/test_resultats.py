@@ -61,3 +61,13 @@ def test_la_page_des_cycles_reprend_les_chiffres():
     for jour in r["jours_avec_un_remplissage_de_plus_d_une_heure"].values():
         assert f"| {jour['heures']} h | {jour['cycles_termines']} |".replace(".", ",") in texte
     assert str(r["cycles_avec_un_pic_a_moins_de_60_s_pct"]).replace(".", ",") in texte
+
+
+def test_la_page_des_methodes_reprend_les_chiffres():
+    texte = (RACINE / "docs" / "06_methodes_simples.md").read_text(encoding="utf-8")
+    r = json.loads((RESULTATS / "06_reglage.json").read_text(encoding="utf-8"))
+    for nom, ligne in (("réglage", "Réglage (16 mars au 16 avril)"), ("apprentissage", "Apprentissage (février à mi-mars)")):
+        regle, carte = (r["alertes"][m][nom] for m in ("règle simple", "carte EWMA"))
+        assert f"| {ligne} | {r['permises'][nom]} | {regle} | {carte} |" in texte.replace("**", "")
+    for essai in r["carte_ewma"]["essais"]:
+        assert f"{essai['sonne_au_dessus_de_pct']:.2f} %".replace(".", ",") in texte

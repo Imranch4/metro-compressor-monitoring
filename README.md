@@ -36,7 +36,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 3. Cahier des charges ([détails](docs/03_cahier_des_charges.md))
 - [x] 4. Architecture ([détails](docs/04_architecture.md))
 - [x] 5. Signal : les cycles du compresseur ([détails](docs/05_cycles.md))
-- [ ] 6. Méthodes simples : règle et carte de contrôle EWMA
+- [x] 6. Méthodes simples : règle et carte de contrôle EWMA ([détails](docs/06_methodes_simples.md))
 - [ ] 7. Modèles : Isolation Forest et autoencodeur
 - [ ] 8. Évaluation
 - [ ] 9. Temps réel
@@ -61,6 +61,15 @@ Pour télécharger les données (208 Mo) et refaire l'exploration :
 .venv\Scripts\python src\telecharger.py
 .venv\Scripts\python src\explorer.py
 .venv\Scripts\python src\figure_exploration.py
+```
+
+Pour refaire les cycles et le réglage des méthodes simples :
+
+```powershell
+.venv\Scripts\python src\analyser_cycles.py
+.venv\Scripts\python src\regler_methodes.py
+.venv\Scripts\python src\regler_methodes.py --verifier
+.venv\Scripts\python src\figure_methodes.py
 ```
 
 Pour lancer Kafka, TimescaleDB et Grafana (Docker Desktop doit être démarré) :

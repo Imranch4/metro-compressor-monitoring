@@ -1,0 +1,21 @@
+methode,periode,alerte
+règle simple,apprentissage,2020-03-02 12:39:46
+règle simple,apprentissage,2020-03-04 18:57:12
+règle simple,apprentissage,2020-03-06 06:45:11
+règle simple,apprentissage,2020-03-10 13:07:00
+règle simple,réglage,2020-03-27 08:12:19
+règle simple,jours suspects,2020-03-12 01:16:14
+règle simple,jours suspects,2020-03-28 08:22:33
+règle simple,jours suspects,2020-03-29 08:22:37
+règle simple,jours suspects,2020-04-12 12:50:39
+carte EWMA,apprentissage,2020-03-01 05:00:07
+carte EWMA,apprentissage,2020-03-02 05:00:07
+carte EWMA,apprentissage,2020-03-03 08:00:06
+carte EWMA,apprentissage,2020-03-04 19:00:01
+carte EWMA,apprentissage,2020-03-06 10:00:07
+carte EWMA,apprentissage,2020-03-09 08:00:06
+carte EWMA,apprentissage,2020-03-11 06:00:07
+carte EWMA,réglage,2020-03-27 08:00:05
+carte EWMA,jours suspects,2020-03-12 06:00:15
+carte EWMA,jours suspects,2020-03-29 01:00:02
+carte EWMA,jours suspects,2020-04-12 13:00:05
