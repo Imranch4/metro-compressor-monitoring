@@ -94,6 +94,9 @@ L'exploration a montré que le fonctionnement normal change en été, donc dans 
 
 ## Modifications
 
-| Date | Règle modifiée | Raison |
-|---|---|---|
-| | aucune à ce jour | |
+Aucune règle n'a été modifiée. Deux précisions ont été ajoutées le 30 décembre 2026, avant l'ouverture de la période de test, pour des cas non prévus dans le choix de la méthode recommandée :
+
+| Cas | Précision |
+|---|---|
+| Les deux méthodes simples dépassent la limite de fausses alertes | L'IA doit quand même battre la meilleure des deux. Sinon, aucune méthode n'est recommandée. |
+| Une méthode coûte autant ou plus que ne rien installer | Elle n'est pas recommandée. |

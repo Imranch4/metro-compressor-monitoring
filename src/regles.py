@@ -14,6 +14,8 @@ from donnees import PANNES, RACINE
 FICHIER = RACINE / "config" / "regles.yaml"
 
 PREDITE, UTILE, TARDIVE, MANQUEE = "prédite", "détectée à temps", "détectée trop tard", "manquée"
+SUITE, NEUTRE, FAUSSE = "suite de la panne", "neutre", "fausse alerte"
+SIMPLES = ("règle simple", "carte EWMA")
 
 
 def charger_regles() -> dict:
@@ -99,3 +101,46 @@ def cout_total(jugements: list[str], fausses: int, regles: dict, panne_manquee: 
     prix = c["panne_manquee"] if panne_manquee is None else panne_manquee
     perdues = sum(j in (TARDIVE, MANQUEE) for j in jugements)
     return perdues * prix + fausses * c["deplacement_inutile"]
+
+
+def classer_alertes(alertes: pd.DatetimeIndex, liste: list[Panne]) -> pd.DataFrame:
+    """Une ligne par alerte. La première liée à une panne porte le jugement de la panne."""
+    lignes, vues = [], set()
+    for alerte in alertes:
+        p = next((p for p in liste if p.ouverture <= alerte <= p.fin_neutre), None)
+        if p is None:
+            classement = FAUSSE
+        elif alerte > p.fin:
+            classement = NEUTRE
+        elif p.numero in vues:
+            classement = SUITE
+        else:
+            classement = juger_panne(alertes, p)["jugement"]
+            vues.add(p.numero)
+        lignes.append({"alerte": alerte, "classement": classement, "panne": p.numero if p else None})
+    return pd.DataFrame(lignes, columns=["alerte", "classement", "panne"]).astype({"panne": "Int64"})
+
+
+def recommander(bilans: dict[str, dict], regles: dict) -> str | None:
+    """Méthode recommandée par le cahier des charges, ou None si aucune ne convient.
+
+    Chaque bilan contient `utiles` (numéro de panne : délai en heures), `cout` et
+    `permise` (limite de fausses alertes respectée, et mieux que ne rien installer).
+    """
+    def rang(m: str) -> tuple:
+        return -len(bilans[m]["utiles"]), bilans[m]["cout"]
+
+    simples = [m for m in bilans if m in SIMPLES]
+    simple = min([m for m in simples if bilans[m]["permise"]] or simples, key=rang)
+    a_battre = bilans[simple]["utiles"]
+
+    def fait_mieux(m: str) -> bool:
+        utiles = bilans[m]["utiles"]
+        plus_tot = sum(a_battre[p] - delai >= regles["decision"]["gain_min_h"] for p, delai in utiles.items() if p in a_battre)
+        return len(utiles) > len(a_battre) or (
+            len(utiles) == len(a_battre) and plus_tot >= regles["decision"]["gain_sur_pannes_min"])
+
+    ia = [m for m in bilans if m not in SIMPLES and bilans[m]["permise"] and fait_mieux(m)]
+    if ia:
+        return min(ia, key=rang)
+    return simple if bilans[simple]["permise"] else None

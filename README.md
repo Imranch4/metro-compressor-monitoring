@@ -38,7 +38,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 5. Signal : les cycles du compresseur ([détails](docs/05_cycles.md))
 - [x] 6. Méthodes simples : règle et carte de contrôle EWMA ([détails](docs/06_methodes_simples.md))
 - [x] 7. Modèles : Isolation Forest et autoencodeur ([détails](docs/07_modeles.md))
-- [ ] 8. Évaluation
+- [x] 8. Évaluation ([détails](docs/08_evaluation.md), [analyse des fausses alertes](docs/08_fausses_alertes.md))
 - [ ] 9. Temps réel
 - [ ] 10. Fiabilité
 - [ ] 11. Démonstration
@@ -80,6 +80,16 @@ Pour entraîner les modèles d'IA (environ 3 minutes), les rejouer mesure par me
 .venv\Scripts\python src\entrainer_modeles.py --verifier
 .venv\Scripts\python src\figure_modeles.py
 .venv\Scripts\mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+Pour juger les quatre méthodes sur la période de test, puis les rejouer mesure par mesure :
+
+```powershell
+.venv\Scripts\python src\evaluer.py
+.venv\Scripts\python src\evaluer.py --verifier
+.venv\Scripts\python src\figure_evaluation.py
+.venv\Scripts\python src\fiches_fausses_alertes.py
+.venv\Scripts\python src\signes_de_fuite.py
 ```
 
 Pour lancer Kafka, TimescaleDB et Grafana (Docker Desktop doit être démarré) :

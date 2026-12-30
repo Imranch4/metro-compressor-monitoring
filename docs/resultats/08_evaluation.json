@@ -1,0 +1,441 @@
+{
+  "principal": {
+    "semaines_surveillees": 13.35,
+    "fausses_alertes_max": 6,
+    "methodes": {
+      "règle simple": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 01:24:07",
+            "delai_h": 1.4,
+            "sonne_des": "2020-04-18 01:24:07"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 00:15:04",
+            "delai_h": 0.75,
+            "sonne_des": "2020-05-30 00:15:04"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 10:48:38",
+            "delai_h": 0.81,
+            "sonne_des": "2020-06-05 10:48:38"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-14 23:16:18",
+            "delai_h": -15.23,
+            "sonne_des": "2020-07-14 23:16:18"
+          }
+        ],
+        "utiles": {
+          "1": 1.4,
+          "2": 0.75,
+          "3": 0.81,
+          "4": -15.23
+        },
+        "fausses_alertes": 12,
+        "par_semaine": 0.9,
+        "limite_respectee": false,
+        "cout": 12,
+        "couts": {
+          "5": 12,
+          "10": 12,
+          "20": 12,
+          "50": 12
+        },
+        "pannes_trouvees_par_hasard": 0.82
+      },
+      "carte EWMA": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 02:00:08",
+            "delai_h": 2.0,
+            "sonne_des": "2020-04-18 02:00:08"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 01:00:00",
+            "delai_h": 1.5,
+            "sonne_des": "2020-05-30 01:00:00"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 12:00:00",
+            "delai_h": 2.0,
+            "sonne_des": "2020-06-05 12:00:00"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-15 03:00:11",
+            "delai_h": -11.5,
+            "sonne_des": "2020-07-15 02:00:03"
+          }
+        ],
+        "utiles": {
+          "1": 2.0,
+          "2": 1.5,
+          "3": 2.0,
+          "4": -11.5
+        },
+        "fausses_alertes": 14,
+        "par_semaine": 1.05,
+        "limite_respectee": false,
+        "cout": 14,
+        "couts": {
+          "5": 14,
+          "10": 14,
+          "20": 14,
+          "50": 14
+        },
+        "pannes_trouvees_par_hasard": 0.94
+      },
+      "isolation_forest": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 02:00:08",
+            "delai_h": 2.0,
+            "sonne_des": "2020-04-18 02:00:08"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 00:00:02",
+            "delai_h": 0.5,
+            "sonne_des": "2020-05-30 00:00:02"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 11:00:02",
+            "delai_h": 1.0,
+            "sonne_des": "2020-06-05 11:00:02"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-15 01:00:04",
+            "delai_h": -13.5,
+            "sonne_des": "2020-07-15 01:00:04"
+          }
+        ],
+        "utiles": {
+          "1": 2.0,
+          "2": 0.5,
+          "3": 1.0,
+          "4": -13.5
+        },
+        "fausses_alertes": 25,
+        "par_semaine": 1.87,
+        "limite_respectee": false,
+        "cout": 25,
+        "couts": {
+          "5": 25,
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "pannes_trouvees_par_hasard": 1.49
+      },
+      "autoencodeur": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 02:00:08",
+            "delai_h": 2.0,
+            "sonne_des": "2020-04-18 02:00:08"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 00:00:02",
+            "delai_h": 0.5,
+            "sonne_des": "2020-05-30 00:00:02"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 11:00:02",
+            "delai_h": 1.0,
+            "sonne_des": "2020-06-05 11:00:02"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-15 01:00:04",
+            "delai_h": -13.5,
+            "sonne_des": "2020-07-15 01:00:04"
+          }
+        ],
+        "utiles": {
+          "1": 2.0,
+          "2": 0.5,
+          "3": 1.0,
+          "4": -13.5
+        },
+        "fausses_alertes": 15,
+        "par_semaine": 1.12,
+        "limite_respectee": false,
+        "cout": 15,
+        "couts": {
+          "5": 15,
+          "10": 15,
+          "20": 15,
+          "50": 15
+        },
+        "pannes_trouvees_par_hasard": 0.99
+      }
+    },
+    "recommandee_selon_le_cout": {
+      "5": null,
+      "10": null,
+      "20": null,
+      "50": null
+    },
+    "recommandee": null
+  },
+  "maintenance_du_30_avril": {
+    "semaines_surveillees": 12.44,
+    "fausses_alertes_max": 6,
+    "methodes": {
+      "règle simple": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 01:24:07",
+            "delai_h": 1.4,
+            "sonne_des": "2020-04-18 01:24:07"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 00:15:04",
+            "delai_h": 0.75,
+            "sonne_des": "2020-05-30 00:15:04"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 10:48:38",
+            "delai_h": 0.81,
+            "sonne_des": "2020-06-05 10:48:38"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-14 23:16:18",
+            "delai_h": -15.23,
+            "sonne_des": "2020-07-14 23:16:18"
+          }
+        ],
+        "utiles": {
+          "1": 1.4,
+          "2": 0.75,
+          "3": 0.81,
+          "4": -15.23
+        },
+        "fausses_alertes": 12,
+        "par_semaine": 0.96,
+        "limite_respectee": false,
+        "cout": 12,
+        "couts": {
+          "5": 12,
+          "10": 12,
+          "20": 12,
+          "50": 12
+        },
+        "pannes_trouvees_par_hasard": 0.87
+      },
+      "carte EWMA": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 02:00:08",
+            "delai_h": 2.0,
+            "sonne_des": "2020-04-18 02:00:08"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 01:00:00",
+            "delai_h": 1.5,
+            "sonne_des": "2020-05-30 01:00:00"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 12:00:00",
+            "delai_h": 2.0,
+            "sonne_des": "2020-06-05 12:00:00"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-15 03:00:11",
+            "delai_h": -11.5,
+            "sonne_des": "2020-07-15 02:00:03"
+          }
+        ],
+        "utiles": {
+          "1": 2.0,
+          "2": 1.5,
+          "3": 2.0,
+          "4": -11.5
+        },
+        "fausses_alertes": 13,
+        "par_semaine": 1.04,
+        "limite_respectee": false,
+        "cout": 13,
+        "couts": {
+          "5": 13,
+          "10": 13,
+          "20": 13,
+          "50": 13
+        },
+        "pannes_trouvees_par_hasard": 0.93
+      },
+      "isolation_forest": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 02:00:08",
+            "delai_h": 2.0,
+            "sonne_des": "2020-04-18 02:00:08"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 00:00:02",
+            "delai_h": 0.5,
+            "sonne_des": "2020-05-30 00:00:02"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 11:00:02",
+            "delai_h": 1.0,
+            "sonne_des": "2020-06-05 11:00:02"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-15 01:00:04",
+            "delai_h": -13.5,
+            "sonne_des": "2020-07-15 01:00:04"
+          }
+        ],
+        "utiles": {
+          "1": 2.0,
+          "2": 0.5,
+          "3": 1.0,
+          "4": -13.5
+        },
+        "fausses_alertes": 24,
+        "par_semaine": 1.93,
+        "limite_respectee": false,
+        "cout": 24,
+        "couts": {
+          "5": 24,
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "pannes_trouvees_par_hasard": 1.53
+      },
+      "autoencodeur": {
+        "pannes": [
+          {
+            "panne": 1,
+            "jugement": "détectée à temps",
+            "alerte": "2020-04-18 02:00:08",
+            "delai_h": 2.0,
+            "sonne_des": "2020-04-18 02:00:08"
+          },
+          {
+            "panne": 2,
+            "jugement": "détectée à temps",
+            "alerte": "2020-05-30 00:00:02",
+            "delai_h": 0.5,
+            "sonne_des": "2020-05-30 00:00:02"
+          },
+          {
+            "panne": 3,
+            "jugement": "détectée à temps",
+            "alerte": "2020-06-05 11:00:02",
+            "delai_h": 1.0,
+            "sonne_des": "2020-06-05 11:00:02"
+          },
+          {
+            "panne": 4,
+            "jugement": "prédite",
+            "alerte": "2020-07-15 01:00:04",
+            "delai_h": -13.5,
+            "sonne_des": "2020-07-15 01:00:04"
+          }
+        ],
+        "utiles": {
+          "1": 2.0,
+          "2": 0.5,
+          "3": 1.0,
+          "4": -13.5
+        },
+        "fausses_alertes": 14,
+        "par_semaine": 1.13,
+        "limite_respectee": false,
+        "cout": 14,
+        "couts": {
+          "5": 14,
+          "10": 14,
+          "20": 14,
+          "50": 14
+        },
+        "pannes_trouvees_par_hasard": 0.99
+      }
+    },
+    "recommandee_selon_le_cout": {
+      "5": null,
+      "10": null,
+      "20": null,
+      "50": null
+    }
+  },
+  "mesures_disponibles": [
+    {
+      "panne": 1,
+      "fenetre_h": 45.98,
+      "mesurees_h": 25.87
+    },
+    {
+      "panne": 2,
+      "fenetre_h": 28.5,
+      "mesurees_h": 24.19
+    },
+    {
+      "panne": 3,
+      "fenetre_h": 74.5,
+      "mesurees_h": 68.84
+    },
+    {
+      "panne": 4,
+      "fenetre_h": 26.5,
+      "mesurees_h": 19.03
+    }
+  ]
+}
