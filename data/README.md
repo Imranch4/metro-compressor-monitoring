@@ -21,8 +21,16 @@ Les données ne sont pas sur GitHub, seulement ce mode d'emploi. Elles iront dan
 | 3 | 05/06/2020 10:00 | 07/06/2020 14:30 | Fuite d'air | 08/06 à 16:00 |
 | 4 | 15/07/2020 14:30 | 15/07/2020 19:00 | Fuite d'air | 16/07 à 00:00 |
 
-## Ce qui est à vérifier dans la fiche
+## Télécharger
 
-1. **La fréquence.** Elle annonce 1 Hz (une mesure par seconde) à un endroit et 0,1 Hz (une mesure toutes les 10 secondes) à un autre. Avec 1 516 948 lignes, 1 Hz ne couvrirait que 17,6 jours et 0,1 Hz en couvrirait 175,6. La valeur 0,1 Hz est donc plus crédible pour février à août, mais elle reste à mesurer.
-2. **La maintenance de la panne 2.** Elle est datée du 30 avril, un mois avant la panne du 29 mai. C'est peut-être une faute de frappe pour le 30 mai, ou une maintenance liée à la panne 1. Il faut le savoir pour étudier le comportement après une réparation.
+```powershell
+.venv\Scripts\python src\telecharger.py
+```
+
+Le programme vérifie l'empreinte du fichier (une suite de caractères qui change si un seul octet change), puis écrit `data/processed/mesures.parquet`, plus rapide à lire.
+
+## Trois points de la fiche, vérifiés dans les données
+
+1. **La fréquence.** La fiche annonce 1 Hz (une mesure par seconde) à un endroit et 0,1 Hz (une toutes les 10 secondes) à un autre. Le fichier publié contient **une mesure toutes les 10 secondes**. La notice jointe parle de 15 169 480 lignes à 1 Hz, et les numéros de ligne du fichier avancent de 10 en 10 : une ligne sur dix a été gardée.
+2. **La maintenance de la panne 2.** Elle est datée du 30 avril, un mois avant la panne. Les données s'arrêtent bien le 30 avril de 10 h 35 à 13 h 52, autour de l'heure notée (12 h), et aucun arrêt n'entoure midi le 30 mai. Cette maintenance suit donc plutôt la panne 1. C'est un indice, pas une preuve.
 3. **La numérotation.** La panne 2 porte le numéro 1 dans la fiche. Le tableau ci-dessus suit l'ordre des dates.
