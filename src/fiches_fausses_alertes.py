@@ -3,7 +3,7 @@
 Usage : python src/fiches_fausses_alertes.py (après python src/evaluer.py)
 Écrit figures/08_fiches/*.png et docs/resultats/08_moments.csv.
 
-Les fiches montrent les mesures, sans conclure : le verdict est donné à la main.
+Les fiches montrent les mesures, sans conclure. Les verdicts sont dans docs/resultats/08_verdicts.csv.
 """
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -19,6 +19,7 @@ from donnees import RACINE, charger
 from figure_cycles import BLEU, ENCRE, FOND_BLEU, GRIS, ORANGE, nettoyer, virgule
 from figure_evaluation import NOMS, jour_mois
 from regles import FAUSSE, charger_regles, pannes
+from signes_de_fuite import purge_active
 
 RESULTATS = RACINE / "docs" / "resultats"
 DOSSIER = RACINE / "figures" / "08_fiches"
@@ -75,9 +76,10 @@ def dessiner(titre: str, sous_titre: str, debut: pd.Timestamp, fin: pd.Timestamp
             ax.axvspan(p.debut, p.fin, color=COULEUR_PANNE, lw=0, zorder=0)
 
     ax, z = axes[2], (debut - ZOOM_AVANT, debut + ZOOM_APRES)
-    df = charger(["Reservoirs", "DV_eletric"]).loc[z[0]:z[1]]
+    df = charger(["Reservoirs", "DV_eletric", "Motor_current", "DV_pressure"]).loc[z[0]:z[1]]
     df = df.resample("10s").first()  # un trou devient une coupure du trait
     ax.fill_between(df.index, 6, 11, where=df.DV_eletric == 1, color=FOND_BLEU, lw=0, step="post")
+    ax.fill_between(df.index, 6, 6.35, where=purge_active(df), color=ENCRE, lw=0, step="post")
     ax.plot(df.index, df.Reservoirs, color=BLEU, lw=1.4)
     ax.set(ylim=(6, 11), xlim=z)
     ax.xaxis.set_major_locator(mdates.HourLocator())
@@ -91,7 +93,8 @@ def dessiner(titre: str, sous_titre: str, debut: pd.Timestamp, fin: pd.Timestamp
     fig.legend(handles=[plt.Line2D([], [], color=ORANGE, lw=1.6, label="alerte"),
                         plt.Line2D([], [], color=ENCRE, lw=1.2, ls=(0, (2, 2)), label="d'habitude (28 jours avant)"),
                         plt.Rectangle((0, 0), 1, 1, fc=FOND_BLEU, label="le compresseur remplit"),
-                        plt.Rectangle((0, 0), 1, 1, fc=COULEUR_PANNE, label="panne déclarée")],
+                        plt.Rectangle((0, 0), 1, 1, fc=COULEUR_PANNE, label="panne déclarée"),
+                        plt.Rectangle((0, 0), 1, 1, fc=ENCRE, label="purge active (vue 3)")],
                loc="upper right", bbox_to_anchor=(0.985, 0.995), ncols=2, frameon=False, fontsize=9.5, labelcolor=ENCRE)
     fig.savefig(DOSSIER / sortie, dpi=85)
     plt.close(fig)

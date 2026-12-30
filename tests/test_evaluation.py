@@ -9,6 +9,7 @@ from evaluer import bilan, conclure
 from fiches_fausses_alertes import regrouper
 from regles import (FAUSSE, MANQUEE, NEUTRE, PREDITE, SUITE, TARDIVE, UTILE, charger_regles, classer_alertes,
                     compter_alertes, pannes, recommander)
+from signes_de_fuite import VERDICTS, purge_active, ranger, signe_baisse
 
 REGLES = charger_regles()
 RESULTATS = RACINE / "docs" / "resultats"
@@ -123,3 +124,37 @@ def test_chaque_fausse_alerte_est_dans_une_fiche():
 def test_deux_alertes_a_plus_de_25_h_sont_deux_moments():
     f = pd.DataFrame({"alerte": dates("05-01 00:00", "05-02 00:30", "05-03 03:00"), "methode": "règle simple"})
     assert regrouper(f).alertes.tolist() == [2, 1]
+
+
+def test_chaque_verdict_publie_est_dans_la_page():
+    """Chaque fausse alerte a un seul verdict, et la page reprend les verdicts et les comptes."""
+    alertes = pd.read_csv(RESULTATS / "08_alertes.csv", parse_dates=["alerte"])
+    fausses = alertes[alertes.classement == FAUSSE]
+    verdicts = pd.read_csv(RESULTATS / "08_verdicts.csv", parse_dates=["de", "a"])
+    trouves = ranger(fausses, verdicts)
+    comptes = pd.crosstab(fausses.methode, trouves)
+    texte = (RACINE / "docs" / "08_fausses_alertes.md").read_text(encoding="utf-8").replace("**", "")
+    for verdict in VERDICTS:
+        ligne = [comptes.loc[m, verdict] for m in resultats()["principal"]["methodes"]]
+        assert f"| {verdict.capitalize()} | {' | '.join(map(str, ligne))} | {sum(ligne)} |" in texte
+    assert set(verdicts.verdict) == set(VERDICTS)
+    for v in verdicts.itertuples():
+        n = int(((fausses.alerte >= v.de) & (fausses.alerte <= v.a)).sum())
+        assert n and f"| {n} | {v.verdict} | {v.raison} |" in texte
+
+
+def test_les_alertes_justifiees_ont_un_signe_de_fuite():
+    """Chaque verdict « justifiée » s'appuie sur un signe mesuré le jour même ou la veille."""
+    jours = pd.read_csv(RESULTATS / "08_signes_par_jour.csv", parse_dates=["jour"], index_col="jour")
+    verdicts = pd.read_csv(RESULTATS / "08_verdicts.csv", parse_dates=["de", "a"])
+    for v in verdicts[verdicts.verdict == "justifiée"].itertuples():
+        autour = jours.loc[v.de.normalize() - pd.Timedelta(days=1):v.a.normalize()]
+        assert autour.purge_h.max() >= 0.5 or autour.baisse_rapide_h.sum() >= 8, v.fiche
+
+
+def test_les_deux_signes_de_fuite():
+    df = pd.DataFrame({"DV_eletric": [1, 1, 1, 0], "Motor_current": [5.5, 5.5, 0.0, 3.8], "DV_pressure": [2.0, 0.0, 2.0, 2.0]})
+    assert purge_active(df).tolist() == [True, False, False, False]
+    fins = pd.date_range("2020-05-01", periods=400, freq="30min")
+    cycles = pd.DataFrame({"fin": fins, "baisse_mediane_bar_min": [0.1] * 380 + [0.2] * 20})
+    assert signe_baisse(cycles).sum() == 10  # 20 cycles rapides, deux par heure

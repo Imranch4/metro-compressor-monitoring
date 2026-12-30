@@ -38,7 +38,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 5. Signal : les cycles du compresseur ([détails](docs/05_cycles.md))
 - [x] 6. Méthodes simples : règle et carte de contrôle EWMA ([détails](docs/06_methodes_simples.md))
 - [x] 7. Modèles : Isolation Forest et autoencodeur ([détails](docs/07_modeles.md))
-- [ ] 8. Évaluation : résultats faits ([détails](docs/08_evaluation.md)), [analyse à la main](docs/08_fausses_alertes.md) en cours
+- [x] 8. Évaluation ([détails](docs/08_evaluation.md), [analyse des fausses alertes](docs/08_fausses_alertes.md))
 - [ ] 9. Temps réel
 - [ ] 10. Fiabilité
 - [ ] 11. Démonstration
@@ -89,6 +89,7 @@ Pour juger les quatre méthodes sur la période de test, puis les rejouer mesure
 .venv\Scripts\python src\evaluer.py --verifier
 .venv\Scripts\python src\figure_evaluation.py
 .venv\Scripts\python src\fiches_fausses_alertes.py
+.venv\Scripts\python src\signes_de_fuite.py
 ```
 
 Pour lancer Kafka, TimescaleDB et Grafana (Docker Desktop doit être démarré) :

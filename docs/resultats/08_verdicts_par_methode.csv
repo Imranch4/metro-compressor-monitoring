@@ -1,0 +1,5 @@
+methode,justifiée,non justifiée,impossible à dire
+règle simple,7,4,1
+carte EWMA,8,5,1
+isolation_forest,15,8,2
+autoencodeur,10,4,1

@@ -2,7 +2,7 @@
 
 Ce projet est réalisé avec un assistant de programmation par IA. Ce journal dit, étape par étape, qui a fait quoi.
 
-Au départ, trois parties étaient réservées à l'auteur du projet : écrire la règle simple de détection, choisir et justifier les seuils, analyser à la main les fausses alertes. Les deux premières ont finalement été confiées à l'assistant, à la demande de l'auteur. La troisième lui reste réservée.
+Au départ, trois parties étaient réservées à l'auteur du projet : écrire la règle simple de détection, choisir et justifier les seuils, analyser à la main les fausses alertes. Les trois ont finalement été confiées à l'assistant, à la demande de l'auteur.
 
 | Étape | Fait par l'assistant | Fait par l'auteur |
 |---|---|---|
@@ -14,4 +14,4 @@ Au départ, trois parties étaient réservées à l'auteur du projet : écrire l
 | 5. Signal | Suivi des cycles, contrôle avec SciPy, figure, tests, texte, commit | Choix des trois mesures à suivre : durée des cycles, temps de marche, vitesse de baisse de la pression |
 | 6. Méthodes simples | Règle simple, carte EWMA, choix des seuils par une procédure automatique, tests, figure, texte, commit | Choix des deux méthodes, limite de fausses alertes et coûts qui guident le réglage, décision de confier la règle à l'assistant |
 | 7. Modèles d'IA | Résumé par heure, entraînement des deux modèles, fuite simulée, suivi des essais avec MLflow, tests, figure, texte, commit | Choix des deux modèles et de MLflow, décision d'ajouter les modèles avant d'ouvrir la période de test |
-| 8. Évaluation | Programme d'évaluation écrit avant l'ouverture du test, calcul des résultats, figure, fiches des fausses alertes, tests, texte, commit | Décision d'ouvrir le test. Analyse à la main des 19 moments de fausse alerte : à faire |
+| 8. Évaluation | Programme d'évaluation écrit avant l'ouverture du test, calcul des résultats, figures, analyse et verdicts des 66 fausses alertes, tests, texte, commit | Décision d'ouvrir le test, décision de confier l'analyse des fausses alertes à l'assistant |

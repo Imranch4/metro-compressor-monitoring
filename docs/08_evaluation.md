@@ -39,7 +39,7 @@ Temps entre le début déclaré de la panne et la première alerte :
 - **Le réglage était trop court.** Toutes les méthodes donnaient une seule fausse alerte en 3,47 semaines. Ce risque était noté [avant le test](06_methodes_simples.md).
 - **Trouver 4 pannes sur 4 n'est pas un hasard** : même au rythme de la méthode qui sonne le plus, le hasard en trouverait 1 ou 2.
 
-Certaines de ces alertes étaient peut-être justifiées. Chaque moment est examiné dans l'[analyse à la main](08_fausses_alertes.md). Elle ne change pas les comptes ci-dessus.
+**Certaines étaient peut-être justifiées.** L'[analyse des fausses alertes](08_fausses_alertes.md) trouve des signes de fuite pour 40 alertes sur 66, surtout autour des pannes 1 à 3. Aucun rapport de maintenance ne le confirme, et les comptes ci-dessus ne changent pas.
 
 ## Les coûts
 
