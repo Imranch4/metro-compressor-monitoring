@@ -100,6 +100,12 @@ def test_meme_graine_meme_resultat(nom, normal):
     assert (scores[0] == scores[1]).all()
 
 
+def test_la_foret_donne_les_scores_de_scikit_learn(normal, entraines):
+    foret, x = entraines["foret"], np.random.default_rng(2).normal(size=(500, 15)) * 3
+    assert (foret.score(x) == -foret.modele.score_samples(x)).all()
+    assert foret.score(x[7:8])[0] == foret.score(x)[7]
+
+
 def test_l_autoencodeur_designe_le_capteur_responsable(normal, entraines):
     x = normal[0].copy()
     x[4] += 10
@@ -110,6 +116,9 @@ class FauxModele:
     """Rend la part du temps en charge, en écarts habituels."""
     def score(self, x):
         return x[:, 14]
+
+    def erreurs(self, x):
+        return np.atleast_2d(x) ** 2
 
 
 def test_suivi_lisse_et_se_tait_apres_un_trou():

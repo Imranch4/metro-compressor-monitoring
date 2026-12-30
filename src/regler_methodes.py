@@ -13,16 +13,14 @@ import sys
 
 import numpy as np
 import pandas as pd
-import yaml
 
 from carte_ewma import HEURE_S, CarteEWMA, PartParHeure, reference
 from cycles import secondes
 from donnees import ANALOGIQUES, PERIODES, RACINE, charger
 from qualite import Surveillance
 from regle_simple import SuiviRegle, doit_sonner
-from regles import charger_regles, compter_alertes, hors_pannes, pannes
+from regles import charger_reglages, charger_regles, compter_alertes, hors_pannes, pannes
 
-REGLAGES = RACINE / "config" / "methodes.yaml"
 SORTIE = RACINE / "docs" / "resultats"
 BUDGET = json.loads((SORTIE / "03_budget_alertes.json").read_text(encoding="utf-8"))["periodes"]
 
@@ -31,10 +29,6 @@ REMPLISSAGES_MIN = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300]
 REPOS_MIN = list(range(20, 0, -1))
 REFERENCES = ["fixe", 7, 14, 28]  # février à mi-mars, ou les derniers jours
 LIMITES = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200]
-
-
-def charger_reglages() -> dict:
-    return yaml.safe_load(REGLAGES.read_text(encoding="utf-8"))
 
 
 def lire_avant_le_test() -> pd.DataFrame:

@@ -3,6 +3,8 @@
 Les deux reçoivent les mêmes 15 nombres par heure et donnent un score : plus il est
 haut, plus l'heure est anormale. Le score est ensuite lissé comme la carte EWMA.
 """
+from functools import cached_property
+
 import numpy as np
 import torch
 from sklearn.ensemble import IsolationForest
@@ -45,6 +47,13 @@ def milieu_et_ecart(x: np.ndarray, plancher: np.ndarray) -> tuple[np.ndarray, np
     return milieu, np.maximum(1.4826 * np.median(np.abs(x - milieu), axis=0), plancher)
 
 
+def profondeur_moyenne(n: np.ndarray) -> np.ndarray:
+    """Nombre moyen de coupes pour isoler une heure parmi n (Liu et al., 2008)."""
+    n = np.asarray(n, dtype=float)
+    grand = np.maximum(n, 3)
+    return np.where(n <= 1, 0.0, np.where(n == 2, 1.0, 2 * (np.log(grand - 1) + np.euler_gamma) - 2 * (grand - 1) / grand))
+
+
 class Foret:
     """Isolation Forest : des arbres coupent les données au hasard. Une heure anormale
     se retrouve seule après peu de coupes."""
@@ -56,8 +65,27 @@ class Foret:
         self.modele.fit(x)
         return {}
 
+    def __getstate__(self) -> dict:
+        return {"modele": self.modele}  # `_arbres` se recalcule, inutile de l'enregistrer
+
+    @cached_property
+    def _arbres(self) -> list[tuple]:
+        """Chaque arbre, avec la profondeur à laquelle il isole une heure dans chacune de ses feuilles."""
+        arbres = []
+        for arbre in (e.tree_ for e in self.modele.estimators_):
+            arbres.append((arbre, arbre.compute_node_depths() + profondeur_moyenne(arbre.n_node_samples) - 1.0))
+        return arbres
+
     def score(self, x: np.ndarray) -> np.ndarray:
-        return -self.modele.score_samples(x)
+        """Même calcul que `-score_samples` de scikit-learn, sans ses vérifications répétées pour chaque
+        arbre : une heure seule est jugée bien plus vite. Un test compare les deux."""
+        x = np.asarray(x, dtype=np.float32)
+        profondeur = sum(valeurs[arbre.apply(x)] for arbre, valeurs in self._arbres)
+        return 2 ** (-profondeur / (len(self._arbres) * profondeur_moyenne(np.array([self.modele.max_samples_]))[0]))
+
+    def erreurs(self, x: np.ndarray) -> np.ndarray:
+        """La forêt ne dit pas quel nombre l'a alertée : on montre les plus éloignés de l'habitude."""
+        return np.atleast_2d(x) ** 2
 
 
 class AutoEncodeur:
@@ -113,16 +141,26 @@ class SuiviModele:
         self.modele, self.normaliseur, self.lissage = modele, normaliseur, lissage
         self.resume = ResumeParHeure(minimum)
         self.jugee, self.score = None, None
+        self.responsables = []  # les nombres les plus anormaux de la dernière heure jugée
 
     def ajouter(self, t: float, analogiques: list, en_charge: bool, fiable: bool) -> float | None:
         """Score de l'heure précédente, ou None si elle n'est pas complète."""
         finie = self.resume.ajouter(t, analogiques, en_charge, fiable)
         if finie:
-            heure, x = finie[0], caracteristiques(finie[1])
-            niveau = self.normaliseur.niveau(heure)
-            if niveau:
-                brut = float(self.modele.score(((x - niveau[0]) / niveau[1])[None])[0])
-                self.score = brut if self.score is None else lisser(self.score, brut, self.lissage, heure - self.jugee)
-                self.jugee = heure
-            self.normaliseur.retenir(heure, x)
-        return self.score if self.jugee is not None and self.jugee == self.resume.heure - 1 else None
+            self.ajouter_heure(finie[0], caracteristiques(finie[1]))
+        return self.score_valable(self.resume.heure)
+
+    def ajouter_heure(self, heure: int, x: np.ndarray) -> None:
+        """Juge une heure finie, déjà résumée en 15 nombres."""
+        niveau = self.normaliseur.niveau(heure)
+        if niveau:
+            z = (x - niveau[0]) / niveau[1]
+            brut = float(self.modele.score(z[None])[0])
+            self.score = brut if self.score is None else lisser(self.score, brut, self.lissage, heure - self.jugee)
+            self.jugee = heure
+            pires = np.argsort(self.modele.erreurs(z)[0])[::-1][:3]
+            self.responsables = [{"mesure": NOMS[k], "valeur": round(float(x[k]), 4), "repere": round(float(niveau[0][k]), 4)} for k in pires]
+        self.normaliseur.retenir(heure, x)
+
+    def score_valable(self, heure_en_cours: int) -> float | None:
+        return self.score if self.jugee is not None and self.jugee == heure_en_cours - 1 else None

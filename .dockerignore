@@ -1,0 +1,6 @@
+# Seuls ces éléments entrent dans l'image. Tout le reste, dont .env et les données, est exclu.
+*
+!requirements-service.txt
+!config
+!src
+**/__pycache__

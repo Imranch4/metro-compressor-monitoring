@@ -29,7 +29,7 @@ CREATE TABLE mesures (
 -- Hypertable : TimescaleDB range la table en morceaux de 7 jours, pour lire vite une période.
 SELECT create_hypertable('mesures', by_range('ts', INTERVAL '7 days'));
 
--- Le résultat de chaque méthode. statut : ok, attente (reprise) ou indisponible (valeurs figées).
+-- Le résultat de chaque méthode, écrit seulement quand il change. statut : ok, attente (reprise) ou indisponible (valeurs figées).
 CREATE TABLE scores (
     train    text             NOT NULL,
     methode  text             NOT NULL,
@@ -52,6 +52,15 @@ CREATE TABLE alertes (
     emis_le  timestamptz      NOT NULL,
     ecrit_le timestamptz      NOT NULL DEFAULT clock_timestamp(),
     PRIMARY KEY (train, methode, ts)
+);
+
+-- Chaque heure finie, résumée en 15 nombres (voir src/resume_heure.py). C'est la mémoire longue
+-- des méthodes, qui comparent aux 28 derniers jours.
+CREATE TABLE heures (
+    train   text               NOT NULL,
+    heure   timestamptz        NOT NULL,
+    valeurs double precision[] NOT NULL,
+    PRIMARY KEY (train, heure)
 );
 
 -- Le marque-page du service de calcul : prochain message à lire dans Kafka, et mémoire

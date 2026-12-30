@@ -16,7 +16,7 @@ from confluent_kafka import Consumer, Producer, TopicPartition
 from confluent_kafka.admin import AdminClient, NewTopic
 
 from donnees import ANALOGIQUES, NUMERIQUES
-from services import GRAFANA, INSERER_MESURE, KAFKA, connexion_base
+from services import GRAFANA, INSERER_MESURE, KAFKA, SERVICE, connexion_base
 
 NB = 100
 
@@ -88,6 +88,12 @@ def verifier_grafana() -> str:
     return reponse["message"]
 
 
+def verifier_service() -> int:
+    """Demande au service de calcul s'il lit Kafka et écrit dans la base."""
+    with urllib.request.urlopen(f"{SERVICE}/sante", timeout=10) as r:
+        return json.load(r)["messages_en_attente"]
+
+
 def main() -> None:
     recus = verifier_kafka(messages_inventes())
     print(f"OK  Kafka : {len(recus)} messages envoyés puis relus, dans l'ordre")
@@ -95,6 +101,7 @@ def main() -> None:
     verifier_lecteur()
     print("OK  Compte lecteur : lit, mais ne peut pas modifier")
     print(f"OK  Grafana lit la base : {verifier_grafana()}")
+    print(f"OK  Service de calcul : {verifier_service()} message(s) en attente")
 
 
 if __name__ == "__main__":

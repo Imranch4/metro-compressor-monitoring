@@ -47,10 +47,13 @@ def suivre_simples(repetition: bool) -> dict:
     score, _ = suivre_carte(finies, df.index, carte, None)
     remplissage_long = vu.en_cours > seuils["remplissage_en_cours_max_min"]
     repos_courts = vu.plus_long_repos < seuils["repos_min_min"]
+    repos = vu.plus_long_repos.replace(np.inf, np.nan)  # pas de score avant 5 cycles complets
+    regle = np.maximum(vu.en_cours / seuils["remplissage_en_cours_max_min"], seuils["repos_min_min"] / repos)
     fins = [i for i, *_ in finies]
     par_heure = pd.DataFrame({"part_en_charge_pct": [100 * p for *_, p in finies], "carte EWMA": score[fins]},
                              index=pd.to_datetime([h * 3600 for _, h, _ in finies], unit="s"))
     return {"fiable": vu.fiable.to_numpy(), "par_heure": par_heure,
+            "scores": {"règle simple": regle.to_numpy(), "carte EWMA": score},
             "sonne": {"règle simple": (remplissage_long | repos_courts).to_numpy(), "carte EWMA": score > carte["limite"]}}
 
 
@@ -59,7 +62,7 @@ def suivre_modeles(repetition: bool) -> dict:
     regles, reglages = charger_regles(), charger_reglages()
     carte = reglages["carte_ewma"]
     h = Heures(lire(repetition), regles, carte["mesures_min_par_heure"])
-    sonne, par_heure = {}, pd.DataFrame(index=h.debuts)
+    sonne, scores, par_heure = {}, {}, pd.DataFrame(index=h.debuts)
     for methode in MODELES:
         garde = joblib.load(DOSSIER / f"{methode}.joblib")
         normaliseur, niveaux = h.niveaux(reglages[methode]["jours_reference"])
@@ -68,8 +71,9 @@ def suivre_modeles(repetition: bool) -> dict:
         bruts = np.full(len(h.x), np.nan)
         bruts[pret] = garde["modele"].score((h.x[pret] - niveaux[pret, 0]) / niveaux[pret, 1])
         par_heure[methode] = lisser_tout(h.numeros, bruts, carte["lissage"])
-        sonne[methode] = h.etaler(par_heure[methode].to_numpy()) > reglages[methode]["seuil"]
-    return {"sonne": sonne, "par_heure": par_heure}
+        scores[methode] = h.etaler(par_heure[methode].to_numpy())
+        sonne[methode] = scores[methode] > reglages[methode]["seuil"]
+    return {"sonne": sonne, "scores": scores, "par_heure": par_heure}
 
 
 def suivre(repetition: bool) -> tuple[np.ndarray, dict, pd.DataFrame]:

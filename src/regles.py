@@ -12,6 +12,7 @@ import yaml
 from donnees import PANNES, RACINE
 
 FICHIER = RACINE / "config" / "regles.yaml"
+REGLAGES = RACINE / "config" / "methodes.yaml"
 
 PREDITE, UTILE, TARDIVE, MANQUEE = "prédite", "détectée à temps", "détectée trop tard", "manquée"
 SUITE, NEUTRE, FAUSSE = "suite de la panne", "neutre", "fausse alerte"
@@ -20,6 +21,11 @@ SIMPLES = ("règle simple", "carte EWMA")
 
 def charger_regles() -> dict:
     return yaml.safe_load(FICHIER.read_text(encoding="utf-8"))
+
+
+def charger_reglages() -> dict:
+    """Réglages des quatre méthodes."""
+    return yaml.safe_load(REGLAGES.read_text(encoding="utf-8"))
 
 
 @dataclass(frozen=True)
