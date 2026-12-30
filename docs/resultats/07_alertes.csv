@@ -1,0 +1,20 @@
+methode,periode,alerte
+isolation_forest,apprentissage,2020-03-01 05:00:07
+isolation_forest,apprentissage,2020-03-02 18:00:06
+isolation_forest,apprentissage,2020-03-04 00:00:01
+isolation_forest,apprentissage,2020-03-05 08:00:06
+isolation_forest,apprentissage,2020-03-06 09:00:09
+isolation_forest,apprentissage,2020-03-09 08:00:06
+isolation_forest,apprentissage,2020-03-10 09:00:09
+isolation_forest,apprentissage,2020-03-11 09:00:09
+isolation_forest,réglage,2020-03-27 03:00:04
+isolation_forest,jours suspects,2020-03-12 09:00:18
+isolation_forest,jours suspects,2020-03-28 07:00:06
+isolation_forest,jours suspects,2020-03-29 07:00:10
+isolation_forest,jours suspects,2020-04-12 13:00:05
+autoencodeur,apprentissage,2020-03-06 23:00:03
+autoencodeur,apprentissage,2020-03-09 08:00:06
+autoencodeur,réglage,2020-03-27 09:00:05
+autoencodeur,jours suspects,2020-03-12 02:00:01
+autoencodeur,jours suspects,2020-03-29 01:00:02
+autoencodeur,jours suspects,2020-04-12 13:00:05

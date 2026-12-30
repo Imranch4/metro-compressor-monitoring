@@ -22,6 +22,12 @@ def reference(parts: list[float]) -> tuple[float, float]:
     return milieu, max(1.4826 * median(abs(p - milieu) for p in parts), ECART_MIN)
 
 
+def lisser(avant: float, valeur: float, lissage: float, heures: int = 1) -> float:
+    """Moyenne EWMA. L'ancien s'efface selon le temps écoulé, même s'il manque des heures."""
+    garde = (1 - lissage) ** heures
+    return (1 - garde) * valeur + garde * avant
+
+
 class PartParHeure:
     """Calcule la part du temps en charge, heure par heure, une mesure à la fois."""
 
@@ -75,9 +81,7 @@ class CarteEWMA:
             self.milieu, self.ecart = reference([p for _, p in self.historique])
         if self.milieu is not None:
             avant = self.milieu if self.moyenne is None else self.moyenne
-            # L'ancien s'efface selon le temps écoulé, même s'il manque des heures.
-            garde = (1 - self.lissage) ** (1 if self.jugee is None else heure - self.jugee)
-            self.moyenne = (1 - garde) * part + garde * avant
+            self.moyenne = lisser(avant, part, self.lissage, 1 if self.jugee is None else heure - self.jugee)
             self.score = (self.moyenne - self.milieu) / self.ecart_moyenne()
         self.jugee = heure
         if not self.fixe:

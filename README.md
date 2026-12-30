@@ -37,7 +37,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 4. Architecture ([détails](docs/04_architecture.md))
 - [x] 5. Signal : les cycles du compresseur ([détails](docs/05_cycles.md))
 - [x] 6. Méthodes simples : règle et carte de contrôle EWMA ([détails](docs/06_methodes_simples.md))
-- [ ] 7. Modèles : Isolation Forest et autoencodeur
+- [x] 7. Modèles : Isolation Forest et autoencodeur ([détails](docs/07_modeles.md))
 - [ ] 8. Évaluation
 - [ ] 9. Temps réel
 - [ ] 10. Fiabilité
@@ -70,6 +70,16 @@ Pour refaire les cycles et le réglage des méthodes simples :
 .venv\Scripts\python src\regler_methodes.py
 .venv\Scripts\python src\regler_methodes.py --verifier
 .venv\Scripts\python src\figure_methodes.py
+```
+
+Pour entraîner les modèles d'IA (environ 3 minutes), les rejouer mesure par mesure (environ 4 minutes), puis voir tous les essais dans MLflow :
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-etude.txt
+.venv\Scripts\python src\entrainer_modeles.py
+.venv\Scripts\python src\entrainer_modeles.py --verifier
+.venv\Scripts\python src\figure_modeles.py
+.venv\Scripts\mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
 Pour lancer Kafka, TimescaleDB et Grafana (Docker Desktop doit être démarré) :
