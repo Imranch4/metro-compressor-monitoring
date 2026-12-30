@@ -34,7 +34,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 1. Comprendre le compresseur ([détails](docs/01_comprendre_le_compresseur.md))
 - [x] 2. Explorer les données ([détails](docs/02_explorer_les_donnees.md))
 - [x] 3. Cahier des charges ([détails](docs/03_cahier_des_charges.md))
-- [ ] 4. Architecture
+- [x] 4. Architecture ([détails](docs/04_architecture.md))
 - [ ] 5. Signal : les cycles du compresseur
 - [ ] 6. Méthodes simples : règle et carte de contrôle EWMA
 - [ ] 7. Modèles : Isolation Forest et autoencodeur
@@ -63,6 +63,14 @@ Pour télécharger les données (208 Mo) et refaire l'exploration :
 .venv\Scripts\python src\figure_exploration.py
 ```
 
-Docker Desktop doit être démarré.
+Pour lancer Kafka, TimescaleDB et Grafana (Docker Desktop doit être démarré) :
+
+```powershell
+.venv\Scripts\python src\creer_env.py
+docker compose up -d --wait
+.venv\Scripts\python src\verifier_services.py
+```
+
+Pour tout arrêter sans perdre les données : `docker compose down`.
 
 Projet personnel, sans lien officiel avec les producteurs des données. Code sous [licence MIT](LICENSE).

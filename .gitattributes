@@ -1,0 +1,6 @@
+# Ces fichiers sont lus par Linux dans Docker : fins de ligne Unix obligatoires.
+*.sql text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.env.example text eol=lf
