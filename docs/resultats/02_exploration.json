@@ -1,0 +1,57 @@
+{
+  "lignes": 1516948,
+  "debut": "2020-02-01 00:00:00",
+  "fin": "2020-09-01 03:59:50",
+  "duree_h": 5116.0,
+  "ecart_median_s": 10.0,
+  "part_ecarts_9_a_13_s_pct": 99.976,
+  "trous": 331,
+  "trous_h": 909.5,
+  "trous_part_du_temps_pct": 17.8,
+  "trou_le_plus_long_h": 48.0,
+  "sequences_figees": 9,
+  "figees_h": 170.6,
+  "valeurs_vides": 0,
+  "dates_en_double": 0,
+  "numeriques_hors_0_1": 0,
+  "avant_le_test": {
+    "lignes": 557746,
+    "mises_en_charge": 3599,
+    "pression_debut_charge_bar": 8.07,
+    "pression_fin_charge_bar": 10.12,
+    "courant_a": {
+      "arret": 0.04,
+      "a_vide": 3.79,
+      "en_charge": 5.91
+    },
+    "part_du_temps_pct": {
+      "arret": 62.7,
+      "a_vide": 25.2,
+      "en_charge": 12.1
+    },
+    "COMP_egal_MPG_pct": 100.0,
+    "part_de_1_en_charge_pct": {
+      "COMP": 0.0,
+      "DV_eletric": 100.0,
+      "Towers": 49.9,
+      "MPG": 0.0,
+      "LPS": 1.0,
+      "Pressure_switch": 99.1,
+      "Oil_level": 99.8,
+      "Caudal_impulses": 81.9
+    },
+    "part_de_1_hors_charge_pct": {
+      "COMP": 100.0,
+      "DV_eletric": 0.0,
+      "Towers": 100.0,
+      "MPG": 100.0,
+      "LPS": 0.0,
+      "Pressure_switch": 99.9,
+      "Oil_level": 99.9,
+      "Caudal_impulses": 86.4
+    },
+    "LPS_lignes": 673,
+    "LPS_dans_les_30_min_apres_un_trou_pct": 93.0,
+    "ecart_TP3_Reservoirs_max_bar": 0.182
+  }
+}

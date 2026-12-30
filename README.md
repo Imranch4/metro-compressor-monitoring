@@ -30,7 +30,7 @@ Les données sont séparées par dates :
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
 - [x] 1. Comprendre le compresseur ([détails](docs/01_comprendre_le_compresseur.md))
-- [ ] 2. Explorer les données
+- [x] 2. Explorer les données ([détails](docs/02_explorer_les_donnees.md))
 - [ ] 3. Cahier des charges
 - [ ] 4. Architecture
 - [ ] 5. Signal : les cycles du compresseur
@@ -51,6 +51,14 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python src\verifier_poste.py
 .venv\Scripts\python -m pytest -q
+```
+
+Pour télécharger les données (208 Mo) et refaire l'exploration :
+
+```powershell
+.venv\Scripts\python src\telecharger.py
+.venv\Scripts\python src\explorer.py
+.venv\Scripts\python src\figure_exploration.py
 ```
 
 Docker Desktop doit être démarré.
