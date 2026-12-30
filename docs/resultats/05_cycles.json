@@ -1,0 +1,33 @@
+{
+  "cycles_avant_le_test": 3240,
+  "pics_scipy": 3384,
+  "cycles_avec_un_pic_a_moins_de_60_s_pct": 99.94,
+  "cycles_avec_coupure_pct": 7.0,
+  "a_vide_median_s": 406.0,
+  "jours_avec_un_remplissage_de_plus_d_une_heure": {
+    "2020-03-06": {
+      "heures": 1.29,
+      "cycles_termines": 73
+    },
+    "2020-03-12": {
+      "heures": 11.56,
+      "cycles_termines": 20
+    },
+    "2020-03-27": {
+      "heures": 4.43,
+      "cycles_termines": 44
+    },
+    "2020-03-28": {
+      "heures": 1.45,
+      "cycles_termines": 16
+    },
+    "2020-03-29": {
+      "heures": 20.73,
+      "cycles_termines": 0
+    },
+    "2020-04-12": {
+      "heures": 11.76,
+      "cycles_termines": 17
+    }
+  }
+}

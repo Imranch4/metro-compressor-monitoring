@@ -11,3 +11,4 @@ Trois parties sont réservées à l'auteur du projet : écrire la règle simple 
 | 2. Explorer les données | Téléchargement, programmes d'exploration, figure, tests, texte, commit | Question posée aux données : le fonctionnement normal change-t-il au fil des mois ou après une réparation ? Séparation par dates |
 | 3. Cahier des charges | Proposition des règles, code qui juge les alertes, tests, schéma, texte, commit | Choix de la limite de fausses alertes, du coût d'une panne manquée et du sort des jours suspects |
 | 4. Architecture | Schéma, Docker Compose, tables de la base, vérification des services, tests, texte, commit | Choix des outils et du rôle de chacun : Kafka transporte, TimescaleDB stocke, FastAPI calcule, Grafana affiche |
+| 5. Signal | Suivi des cycles, contrôle avec SciPy, figure, tests, texte, commit | Choix des trois mesures à suivre : durée des cycles, temps de marche, vitesse de baisse de la pression |
