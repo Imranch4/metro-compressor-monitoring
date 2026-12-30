@@ -13,7 +13,7 @@ from confluent_kafka.admin import AdminClient
 from donnees import RACINE
 from services import KAFKA, SUJET, connexion_base, creer_sujet
 
-TABLES = "mesures, scores, alertes, heures, reprise"
+TABLES = "mesures, scores, alertes, heures, refus, reprise"
 
 
 def compose(*commande: str) -> None:

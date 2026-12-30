@@ -5,6 +5,8 @@ le numéro du prochain message. Tout est enregistré, ou rien : après un arrêt
 reprend donc exactement là où il s'était arrêté.
 """
 import json
+import math
+import re
 from datetime import datetime, timedelta, timezone
 
 import psycopg
@@ -20,18 +22,30 @@ INSERER_SCORE = ("INSERT INTO scores (train, ts, methode, score, seuil, statut) 
 INSERER_ALERTE = ("INSERT INTO alertes (train, ts, emis_le, methode, score, seuil, capteurs) VALUES (%s, %s, %s, %s, %s, %s, %s) "
                   "ON CONFLICT (train, methode, ts) DO NOTHING")
 INSERER_HEURE = "INSERT INTO heures (train, heure, valeurs) VALUES (%s, %s, %s) ON CONFLICT (train, heure) DO NOTHING"
+INSERER_REFUS = ("INSERT INTO refus (sujet, partition, numero, raison, contenu) VALUES (%s, %s, %s, %s, %s) "
+                 "ON CONFLICT (sujet, partition, numero) DO NOTHING")
 MARQUE_PAGE = ("INSERT INTO reprise (sujet, partition, prochain_message, etat) VALUES (%s, %s, %s, %s) ON CONFLICT (sujet, partition) "
                "DO UPDATE SET prochain_message = excluded.prochain_message, etat = excluded.etat")
 
 
 def lire_message(valeur: bytes) -> dict:
-    """Vérifie qu'un message contient une mesure complète. Lève une erreur sinon."""
+    """Vérifie qu'un message contient une mesure complète et possible. Lève une erreur sinon.
+
+    Ces contrôles protègent la suite : une valeur infinie serait refusée par la base à chaque
+    essai, et une date dans le futur ferait ignorer toutes les vraies mesures suivantes.
+    """
     m = json.loads(valeur)
-    date = datetime.fromisoformat(m["ts"])
-    if date.tzinfo is None:
+    date, emis_le = datetime.fromisoformat(m["ts"]), datetime.fromisoformat(m["emis_le"])
+    if date.tzinfo is None or emis_le.tzinfo is None:
         raise ValueError("date sans fuseau horaire")
-    return {"train": str(m["train"]), "ts": date, "emis_le": datetime.fromisoformat(m["emis_le"]),
-            "analogiques": [float(m[c]) for c in ANALOGIQUES], "numeriques": [int(m[c]) for c in NUMERIQUES]}
+    if date > emis_le + timedelta(hours=1):
+        raise ValueError("mesure datée du futur")
+    if not re.fullmatch(r"[\w .-]{1,50}", m["train"]):
+        raise ValueError("nom de train impossible")
+    analogiques, numeriques = [float(m[c]) for c in ANALOGIQUES], [int(m[c]) for c in NUMERIQUES]
+    if not all(map(math.isfinite, analogiques)) or not set(numeriques) <= {0, 1}:
+        raise ValueError("valeur de capteur impossible")
+    return {"train": m["train"], "ts": date, "emis_le": emis_le, "analogiques": analogiques, "numeriques": numeriques}
 
 
 def heure_en_date(heure: int) -> datetime:
@@ -61,8 +75,8 @@ class Traitement:
         cx.commit()
         return self.prochain
 
-    def traiter(self, messages: list[tuple[int, bytes]], cx: psycopg.Connection) -> list[str]:
-        """Calcule puis enregistre un paquet de (numéro, contenu). Renvoie les messages refusés.
+    def traiter(self, messages: list[tuple[int, bytes]], cx: psycopg.Connection) -> list[tuple]:
+        """Calcule puis enregistre un paquet de (numéro, contenu). Renvoie les refus, déjà notés dans la base.
 
         En cas d'erreur, rien n'est écrit : il faut alors appeler `reprendre`, car la
         mémoire en cours est en avance sur la base.
@@ -71,8 +85,9 @@ class Traitement:
         for numero, valeur in messages:
             try:
                 m = lire_message(valeur)
-            except (ValueError, KeyError, TypeError) as e:
-                refuses.append(f"message {numero} : {type(e).__name__} {e}")
+            except (ValueError, KeyError, TypeError, OverflowError) as e:
+                contenu = (valeur or b"").decode("utf-8", "replace").replace("\0", "")[:1000]
+                refuses.append((self.sujet, self.partition, numero, f"{type(e).__name__} {e}", contenu))
                 continue
             train, ts = m["train"], m["ts"]
             if train not in self.detecteurs:
@@ -85,7 +100,8 @@ class Traitement:
                 heures.append((train, heure_en_date(r.heure[0]), r.heure[1]))
         prochain = messages[-1][0] + 1
         with cx.transaction(), cx.cursor() as c:
-            for commande, lignes in ((INSERER_MESURE, mesures), (INSERER_SCORE, scores), (INSERER_ALERTE, alertes), (INSERER_HEURE, heures)):
+            for commande, lignes in ((INSERER_MESURE, mesures), (INSERER_SCORE, scores), (INSERER_ALERTE, alertes),
+                                     (INSERER_HEURE, heures), (INSERER_REFUS, refuses)):
                 if lignes:
                     c.executemany(commande, lignes)
             etats = {train: d.etat() for train, d in self.detecteurs.items() if d.surveillance.dernier is not None}

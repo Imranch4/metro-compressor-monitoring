@@ -14,6 +14,8 @@ KAFKA = os.getenv("KAFKA_SERVEUR", "127.0.0.1:9092")
 GRAFANA = "http://127.0.0.1:3000"
 SERVICE = "http://127.0.0.1:8000"
 SUJET = "mesures"  # le sujet Kafka où passent les mesures
+# Les programmes signalent eux-mêmes les erreurs de Kafka : sans ce réglage, une coupure remplit le journal.
+CLIENT_KAFKA = {"bootstrap.servers": KAFKA, "log_level": 2}
 COLONNES = ["train", "ts", *(c.lower() for c in ANALOGIQUES + NUMERIQUES), "emis_le"]
 
 # Si la mesure est déjà là, la base l'ignore : elle n'est jamais comptée deux fois.
@@ -32,7 +34,7 @@ def connexion_base(utilisateur: str | None = None, mot_de_passe: str | None = No
 
 def creer_sujet(nom: str = SUJET) -> None:
     """Crée le sujet Kafka s'il n'existe pas. Une seule partition : l'ordre des mesures est garanti."""
-    admin = AdminClient({"bootstrap.servers": KAFKA})  # à garder jusqu'à la réponse, sinon la demande est annulée
+    admin = AdminClient(CLIENT_KAFKA)  # à garder jusqu'à la réponse, sinon la demande est annulée
     demande = admin.create_topics([NewTopic(nom, num_partitions=1, replication_factor=1)])
     try:
         demande[nom].result(20)

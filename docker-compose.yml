@@ -67,6 +67,7 @@ services:
     build: .
     image: alerte-compresseur-service:1.0
     mem_limit: 1g
+    restart: on-failure # relancé si le programme s'arrête sur une erreur
     environment:
       KAFKA_SERVEUR: kafka:19092
       POSTGRES_HOST: base

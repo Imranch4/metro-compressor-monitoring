@@ -10,7 +10,7 @@ Les 1 516 948 mesures du fichier ont été rejouées dans Kafka, comme si le tra
 | Écart entre le score en direct et le calcul classique | moins de 0,000000001 | **0,000000000000004 au maximum** |
 | Mesures perdues ou comptées deux fois | 0 | **0**, sans panne de service |
 
-Les pannes de service seront testées à l'étape « Fiabilité ».
+Les pannes de service sont testées dans la page [Fiabilité](10_fiabilite.md).
 
 ## Le chemin d'une mesure
 
@@ -19,7 +19,7 @@ Les pannes de service seront testées à l'étape « Fiabilité ».
 3. **`src/detection.py`** calcule les scores avec le code de l'étude.
 4. **`src/ecriture.py`** enregistre tout dans une seule transaction : mesures, scores, alertes, mémoire et numéro du prochain message.
 
-Un message abîmé est refusé et compté, sans arrêter le service. Une mesure déjà reçue est ignorée.
+Un message abîmé est refusé et noté dans la table `refus`, sans arrêter le service. Une mesure déjà reçue est ignorée.
 
 ## Le délai d'une alerte
 

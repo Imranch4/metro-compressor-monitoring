@@ -63,6 +63,17 @@ CREATE TABLE heures (
     PRIMARY KEY (train, heure)
 );
 
+-- Les messages illisibles ou impossibles. Ils ne bloquent pas la suite, et rien ne disparaît en silence.
+CREATE TABLE refus (
+    sujet     text        NOT NULL,
+    partition int         NOT NULL,
+    numero    bigint      NOT NULL, -- numéro du message dans Kafka
+    raison    text        NOT NULL,
+    contenu   text        NOT NULL,
+    recu_le   timestamptz NOT NULL DEFAULT clock_timestamp(),
+    PRIMARY KEY (sujet, partition, numero)
+);
+
 -- Le marque-page du service de calcul : prochain message à lire dans Kafka, et mémoire
 -- des méthodes. Écrit dans la même transaction que les mesures : tout passe, ou rien.
 CREATE TABLE reprise (

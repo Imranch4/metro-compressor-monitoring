@@ -21,6 +21,8 @@ Un service peut s'arrêter entre la lecture d'une mesure et son écriture. Deux 
 - **Un marque-page dans la base.** Le service écrit la mesure, le score, l'alerte et le numéro du prochain message dans une seule **transaction** : tout est enregistré, ou rien. Au redémarrage, il reprend au numéro noté.
 - **Une clé unique.** Une mesure est identifiée par le train et sa date. Si elle arrive deux fois, la base ignore la seconde.
 
+La page [Fiabilité](10_fiabilite.md) le vérifie, en tuant les services pendant le flux.
+
 La mémoire des méthodes est enregistrée dans la même transaction : la mémoire courte (par exemple la moyenne en cours) avec le marque-page, et les 28 derniers jours dans la table `heures`. Sans elle, le calcul repartirait de zéro et les scores seraient différents.
 
 ### Le même code pour l'étude et le temps réel
@@ -45,6 +47,7 @@ Kafka garantit l'ordre à l'intérieur d'une **partition**, un couloir de messag
 | `scores` | Score, seuil et statut de chaque méthode, écrits seulement quand ils changent | train, méthode, date |
 | `alertes` | Les alertes et les capteurs responsables | train, méthode, date |
 | `heures` | Chaque heure résumée en 15 nombres | train, heure |
+| `refus` | Les messages impossibles, avec la raison du refus | sujet, partition, numéro |
 | `reprise` | Le marque-page et la mémoire des méthodes | sujet, partition |
 
 `mesures` et `scores` sont des **hypertables** : TimescaleDB les découpe en morceaux de 7 jours pour lire vite une période. Le fichier d'origine ne donne pas de fuseau horaire : ses dates sont rangées en UTC, l'heure de référence mondiale.

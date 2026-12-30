@@ -40,7 +40,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 7. Modèles : Isolation Forest et autoencodeur ([détails](docs/07_modeles.md))
 - [x] 8. Évaluation ([détails](docs/08_evaluation.md), [analyse des fausses alertes](docs/08_fausses_alertes.md))
 - [x] 9. Temps réel : rejeu dans Kafka et service FastAPI ([détails](docs/09_temps_reel.md))
-- [ ] 10. Fiabilité
+- [x] 10. Fiabilité : cinq coupures brutales, aucune mesure perdue ni en double ([détails](docs/10_fiabilite.md))
 - [ ] 11. Démonstration
 - [ ] 12. Documentation
 
@@ -114,6 +114,12 @@ Pour refaire la mesure du délai et la comparaison avec l'étude (environ 7 minu
 ```powershell
 .venv\Scripts\python src\remettre_a_zero.py --oui
 .venv\Scripts\python src\mesurer_direct.py
+```
+
+Pour tuer les services pendant le flux et vérifier que rien n'est perdu (environ 2 minutes) :
+
+```powershell
+.venv\Scripts\python src\prouver_fiabilite.py
 ```
 
 Pour tout arrêter sans perdre les données : `docker compose down`.
