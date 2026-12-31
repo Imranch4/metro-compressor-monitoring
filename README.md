@@ -103,7 +103,7 @@ Les commandes de chaque partie de l'étude sont dans [Refaire l'étude](docs/12_
 Ce projet a été réalisé avec un assistant de programmation par IA.
 
 - **L'assistant** a écrit le code, les tests et les textes. À la demande de l'auteur, il a aussi écrit la règle simple, choisi les seuils et analysé les fausses alertes.
-- **L'auteur** a choisi le sujet, la question, les données, les outils et les règles d'évaluation, dont la limite de fausses alertes et le coût d'une panne manquée. Il a décidé quand ouvrir la période de test.
+- **L'auteur** a choisi le sujet, la question, les données, les outils, les règles d'évaluation (dont la limite de fausses alertes et le coût d'une panne manquée) et le moment d'ouvrir la période de test.
 
 Le [journal détaillé](docs/usage-ia.md) dit qui a fait quoi, étape par étape.
 

@@ -105,7 +105,7 @@ The code, the interfaces and the detailed documentation are in French.
 This project was built with an AI coding assistant.
 
 - **The assistant** wrote the code, the tests and the texts. At the author's request, it also wrote the simple rule, chose the thresholds and analysed the false alarms.
-- **The author** chose the topic, the question, the data, the tools and the evaluation rules, including the false alarm limit and the cost of a missed failure. They decided when to open the test period.
+- **The author** chose the topic, the question, the data, the tools, the evaluation rules (including the false alarm limit and the cost of a missed failure) and when to open the test period.
 
 The [detailed log](docs/usage-ia.md) (in French) says who did what, step by step.
 
