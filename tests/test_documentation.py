@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
-DOCUMENTS = [RACINE / "README.md", RACINE / "data" / "README.md", *sorted((RACINE / "docs").glob("*.md"))]
+DOCUMENTS = [RACINE / "README.md", RACINE / "README.en.md", RACINE / "data" / "README.md", *sorted((RACINE / "docs").glob("*.md"))]
 
 
 @pytest.mark.parametrize("document", DOCUMENTS, ids=lambda d: d.name if d.parent != RACINE / "data" else "data")

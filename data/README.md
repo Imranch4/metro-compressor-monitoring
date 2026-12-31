@@ -10,7 +10,7 @@ Mesures prises sur le compresseur d'air d'un train de métro, de février à ao�
 | Licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : réutilisation libre si on cite les auteurs |
 | Taille annoncée | environ 208 Mo, 1 516 948 lignes, 15 capteurs |
 
-Les données ne sont pas sur GitHub, seulement ce mode d'emploi. Elles iront dans `data/raw/`.
+Les données ne sont pas sur GitHub, seulement ce mode d'emploi. Le programme de téléchargement les range dans `data/raw/`.
 
 ## Les pannes annoncées par la fiche
 

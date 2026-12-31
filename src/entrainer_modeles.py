@@ -4,7 +4,8 @@ Usage :
     python src/entrainer_modeles.py             entraîne, compare et écrit docs/resultats/07_*
     python src/entrainer_modeles.py --verifier  rejoue les modèles gardés, une mesure à la fois
 
-Les essais sont enregistrés sur ce PC par MLflow : mlflow ui --backend-store-uri sqlite:///mlflow.db
+Si MLflow est installé (requirements-etude.txt), les essais sont enregistrés sur ce PC :
+    mlflow ui --backend-store-uri sqlite:///mlflow.db
 
 Choix fixés à l'avance :
 - le seuil est le plus sensible qui respecte la limite de fausses alertes au réglage ;
@@ -161,10 +162,13 @@ def noter(mlflow, methode: str, essai: dict, role: str) -> None:
 
 def main() -> None:
     os.environ["MLFLOW_DISABLE_TELEMETRY"] = "true"  # aucune statistique d'usage n'est envoyée
-    import mlflow
-
-    mlflow.set_tracking_uri(f"sqlite:///{(RACINE / 'mlflow.db').as_posix()}")
-    mlflow.set_experiment("alerte-compresseur")
+    try:
+        import mlflow
+        mlflow.set_tracking_uri(f"sqlite:///{(RACINE / 'mlflow.db').as_posix()}")
+        mlflow.set_experiment("alerte-compresseur")
+    except ModuleNotFoundError:
+        mlflow = None
+        print("MLflow n'est pas installé : les essais ne seront pas enregistrés, les modèles sont les mêmes.")
     regles, reglages = charger_regles(), charger_reglages()["carte_ewma"]
     heures = Heures(lire_avant_le_test(), regles, reglages["mesures_min_par_heure"])
     compteur, lissage = Compteur(heures.dates, heures.fiable, regles), reglages["lissage"]
@@ -183,7 +187,7 @@ def main() -> None:
     for methode, choisi in choisis.items():
         essais, autres = variantes[methode], graines[methode]
         for role, liste in (("variante", essais), ("autre graine", autres)):
-            for e in liste:
+            for e in liste if mlflow else ():
                 noter(mlflow, methode, e, role)
         modele, normaliseur, scores, alertes = choisi["_garder"]
         joblib.dump({"modele": modele, "normaliseur": normaliseur}, DOSSIER / f"{methode}.joblib")

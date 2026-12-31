@@ -44,7 +44,7 @@ Compter les mesures ne suffirait pas : un service qui oublie sa mémoire peut ga
 
 - **Les messages impossibles sont refusés** : valeur infinie, capteur « tout ou rien » différent de 0 et 1, date dans le futur, nom de train étrange. Chacun est gardé dans la table `refus`, avec la raison.
 - **Le service signale une panne même quand rien n'arrive.** Toutes les 5 secondes, il vérifie que Kafka et la base répondent. Sa page `/sante` a signalé l'arrêt de Kafka en 11 secondes, et celui de la base en 14 secondes.
-- **Le service redémarre seul** si son programme s'arrête sur une erreur.
+- **Le service redémarre seul** si son programme s'arrête sur une erreur, mais pas après un arrêt voulu.
 
 ## Un test à chaque modification
 
