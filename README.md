@@ -98,15 +98,6 @@ Les commandes de chaque partie de l'étude sont dans [Refaire l'étude](docs/12_
 - **Les données sont rejouées**, elles ne viennent pas d'un train en circulation. Tout tourne sur un seul PC, avec une seule copie des messages.
 - **La période de test ne peut plus servir.** Une nouvelle version devra être jugée sur d'autres données.
 
-## Usage de l'IA
-
-Ce projet a été réalisé avec un assistant de programmation par IA.
-
-- **L'assistant** a écrit le code, les tests et les textes. À la demande de l'auteur, il a aussi écrit la règle simple, choisi les seuils et analysé les fausses alertes.
-- **L'auteur** a choisi le sujet, la question, les données, les outils, les règles d'évaluation (dont la limite de fausses alertes et le coût d'une panne manquée) et le moment d'ouvrir la période de test.
-
-Le [journal détaillé](docs/usage-ia.md) dit qui a fait quoi, étape par étape.
-
 ## Documentation
 
 | Étude | Temps réel |
