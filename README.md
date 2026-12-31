@@ -8,6 +8,10 @@ Un train de métro utilise de l'air comprimé, produit par un compresseur. Quand
 
 Le projet compare quatre méthodes sur les mêmes données : une règle simple, une carte de contrôle EWMA, un Isolation Forest et un petit autoencodeur.
 
+![Tableau de bord pendant la panne du 5 juin 2020](figures/11_tableau_grafana.png)
+
+**[Voir la vidéo de 90 secondes](demo/video/alerte_compresseur_90s.mp4)** : cette panne rejouée dans le vrai système.
+
 ## Les données
 
 [MetroPT-3](https://doi.org/10.24432/C5VW3R) (licence CC BY 4.0) : 15 capteurs d'un compresseur de métro, de février à août 2020, avec 4 pannes connues. Détails dans [data/README.md](data/README.md).
@@ -41,7 +45,7 @@ Avant d'écrire la moindre méthode, le projet a fixé ce qui compte comme une b
 - [x] 8. Évaluation ([détails](docs/08_evaluation.md), [analyse des fausses alertes](docs/08_fausses_alertes.md))
 - [x] 9. Temps réel : rejeu dans Kafka et service FastAPI ([détails](docs/09_temps_reel.md))
 - [x] 10. Fiabilité : cinq coupures brutales, aucune mesure perdue ni en double ([détails](docs/10_fiabilite.md))
-- [ ] 11. Démonstration
+- [x] 11. Démonstration : tableau de bord, vidéo et démo web ([détails](docs/11_demonstration.md))
 - [ ] 12. Documentation
 
 La part de travail faite avec une IA est notée dans [docs/usage-ia.md](docs/usage-ia.md).
@@ -100,14 +104,17 @@ docker compose up -d --wait
 .venv\Scripts\python src\verifier_services.py
 ```
 
-Pour rejouer le début de la panne 3, 200 fois plus vite qu'en vrai, puis voir les alertes sur http://127.0.0.1:8000/trains/demo/alertes :
+Pour rejouer le début de la panne 3, 200 fois plus vite qu'en vrai, et la regarder dans Grafana :
 
 ```powershell
-.venv\Scripts\python src\rejeu.py --du "2020-06-01" --au "2020-06-05 09:00" --vitesse 0 --train demo
-.venv\Scripts\python src\rejeu.py --du "2020-06-05 09:00" --au "2020-06-05 13:00" --vitesse 200 --train demo
+.venv\Scripts\python src\demonstration.py
 ```
 
-Cet exemple ne connaît que quatre jours de mesures. Certaines alertes peuvent donc tomber à une autre heure que dans l'étude, qui compare à 28 jours.
+Pour voir les quatre pannes dans une page web, sans Docker ni données à télécharger :
+
+```powershell
+.venv\Scripts\streamlit run demo\app.py
+```
 
 Pour refaire la mesure du délai et la comparaison avec l'étude (environ 7 minutes, efface les résultats du rejeu précédent) :
 

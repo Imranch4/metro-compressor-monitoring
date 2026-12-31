@@ -1,0 +1,21 @@
+{
+  "rafraichissement_s": 5,
+  "alertes": {
+    "règle simple": {
+      "ecrite_s": 0.02,
+      "visible_s": 4.13
+    },
+    "autoencodeur": {
+      "ecrite_s": 0.016,
+      "visible_s": 0.71
+    },
+    "isolation_forest": {
+      "ecrite_s": 0.016,
+      "visible_s": 0.71
+    },
+    "carte EWMA": {
+      "ecrite_s": 0.04,
+      "visible_s": 2.59
+    }
+  }
+}
