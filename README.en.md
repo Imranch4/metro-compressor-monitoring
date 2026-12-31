@@ -100,13 +100,6 @@ The code, the interfaces and the detailed documentation are in French.
 - **The data is replayed**, it does not come from a running train. Everything runs on one PC, with a single copy of the messages.
 - **The test period cannot be used again.** Any new version must be judged on other data.
 
-## Use of AI
-
-This project was built with an AI coding assistant.
-
-- **The assistant** wrote the code, the tests and the texts. At the author's request, it also wrote the simple rule, chose the thresholds and analysed the false alarms.
-- **The author** chose the topic, the question, the data, the tools, the evaluation rules (including the false alarm limit and the cost of a missed failure) and when to open the test period.
-
 The [detailed log](docs/usage-ia.md) (in French) says who did what, step by step.
 
 ## Data and licence
