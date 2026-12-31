@@ -61,3 +61,8 @@ def test_la_table_contient_les_15_capteurs():
 def test_l_insertion_ignore_les_doublons():
     assert INSERER_MESURE.count("%s") == len(COLONNES) == 18
     assert INSERER_MESURE.endswith("ON CONFLICT (train, ts) DO NOTHING")
+
+
+def test_un_arret_voulu_est_respecte():
+    """Avec « on-failure » ou « always », Docker relancerait à son réveil un service arrêté exprès."""
+    assert all(s.get("restart", "no") in ("no", "unless-stopped") for s in COMPOSE["services"].values())

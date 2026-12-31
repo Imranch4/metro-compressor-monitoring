@@ -42,7 +42,7 @@ class Boucle(threading.Thread):
             try:
                 self.lire(traitement)
             except (KafkaException, psycopg.Error, TimeoutError) as e:
-                journal.warning("Interruption, nouvel essai dans 2 s : %s", e or "Kafka ne répond pas")
+                journal.warning("Interruption, nouvel essai dans 2 s : %s", str(e) or "Kafka ne répond pas")
             except Exception:  # erreur imprévue : elle est écrite en entier, et le service ne meurt pas en silence
                 journal.exception("Erreur imprévue, nouvel essai dans 2 s")
             self.arret.wait(2)
@@ -88,7 +88,7 @@ async def vie(app: FastAPI):
     app.state.boucle.start()
     yield
     app.state.boucle.arret.set()
-    app.state.boucle.join(timeout=15)  # laisse finir la transaction en cours
+    app.state.boucle.join(timeout=7)  # laisse finir la transaction en cours ; Docker tue le service après 10 s
 
 
 app = FastAPI(title="Alerte Compresseur", version="1.0", lifespan=vie)

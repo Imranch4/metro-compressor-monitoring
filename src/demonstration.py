@@ -10,6 +10,7 @@ import json
 import sys
 import time
 import urllib.request
+import webbrowser
 from datetime import datetime
 from urllib.parse import quote
 
@@ -53,9 +54,10 @@ def rejouer_la_panne(train: str) -> int:
 
 def main() -> None:
     train = preparer()
-    print(f"Prêt. Ouvrir cette page : {adresse(train)}", flush=True)
+    print(f"Prêt. Page à regarder : {adresse(train)}", flush=True)
     if "--sans-attendre" not in sys.argv:
-        input("Entrée pour lancer le rejeu. ")
+        webbrowser.open(adresse(train))
+        input("Quand la page est affichée dans le navigateur, appuyer sur Entrée pour lancer le rejeu. ")
     print(f"Terminé : {rejouer_la_panne(train)} mesures rejouées.")
 
 

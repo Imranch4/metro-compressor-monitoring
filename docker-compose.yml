@@ -67,7 +67,9 @@ services:
     build: .
     image: alerte-compresseur-service:1.0
     mem_limit: 1g
-    restart: on-failure # relancé si le programme s'arrête sur une erreur
+    # Relancé si le programme s'arrête seul, mais pas après un « docker compose stop ».
+    restart: unless-stopped
+    init: true # transmet bien le signal d'arrêt au programme
     environment:
       KAFKA_SERVEUR: kafka:19092
       POSTGRES_HOST: base
