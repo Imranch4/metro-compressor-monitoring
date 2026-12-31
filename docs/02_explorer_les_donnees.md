@@ -82,6 +82,6 @@ Quatre questions à trancher dans le cahier des charges :
 - La qualité des données (trous et séquences figées), sur tout le fichier.
 - Les médianes de trois périodes sans panne, choisies d'après les dates avant de regarder les valeurs : jamais dans les 7 jours avant une panne, ni avant la fin de la maintenance qui la suit.
 
-Pour préparer ces médianes, l'assistant IA a aussi affiché le détail par jour de ces trois périodes. Des journées inhabituelles y existent. Elles ne sont pas décrites ici et ne doivent servir à aucun réglage. Les capteurs pendant les pannes n'ont pas été étudiés.
+Pour préparer ces médianes, le détail par jour de ces trois périodes a aussi été affiché. Des journées inhabituelles y existent. Elles ne sont pas décrites ici et ne doivent servir à aucun réglage. Les capteurs pendant les pannes n'ont pas été étudiés.
 
 Résultats complets : [02_exploration.json](resultats/02_exploration.json), [02_jours.csv](resultats/02_jours.csv), [02_blocs.csv](resultats/02_blocs.csv), [02_trous.csv](resultats/02_trous.csv), [02_sequences_figees.csv](resultats/02_sequences_figees.csv), [02_capteurs.csv](resultats/02_capteurs.csv).
