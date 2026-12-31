@@ -62,7 +62,7 @@ Ne rien installer coûterait 40 (4 pannes manquées). Six fausses alertes coûte
 | Cas | Règle |
 |---|---|
 | Jours suspects (12, 28 et 29 mars, 12 avril) | Écartés de l'apprentissage et du réglage. Leurs alertes sont listées à part. |
-| Jours étranges pendant le test | Rien n'est écarté : une alerte y compte comme fausse. L'analyse à la main dira ensuite si elle semblait justifiée. |
+| Jours étranges pendant le test | Rien n'est écarté : une alerte y compte comme fausse. Une analyse dira ensuite si elle semblait justifiée. |
 | 17 avril | Écarté du réglage : il tombe dans les 24 h avant la panne 1. |
 | Panne 1 | Jugée comme les autres. Les données sont figées de 9 h 20 la veille à 0 h 18 : une prédiction n'était possible qu'avant. |
 | Fonctionnement normal qui change | La référence peut suivre l'évolution, avec les mesures passées seulement. Sa vitesse se choisit sur la période de réglage, jamais sur le test. |

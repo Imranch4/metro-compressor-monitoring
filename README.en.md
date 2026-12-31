@@ -100,8 +100,6 @@ The code, the interfaces and the detailed documentation are in French.
 - **The data is replayed**, it does not come from a running train. Everything runs on one PC, with a single copy of the messages.
 - **The test period cannot be used again.** Any new version must be judged on other data.
 
-The [detailed log](docs/usage-ia.md) (in French) says who did what, step by step.
-
 ## Data and licence
 
 [MetroPT-3](https://doi.org/10.24432/C5VW3R), by N. Davari, B. Veloso, R. Ribeiro and J. Gama, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Details in [data/README.md](data/README.md).

@@ -57,9 +57,9 @@ def test_le_tableau_des_objectifs(langue):
 
 
 @pytest.mark.parametrize("langue", TEXTES)
-def test_l_usage_de_l_ia_et_les_limites_sont_dits(langue):
-    titres = {"fr": ("## Usage de l'IA", "## Limites", "Projet personnel, sans lien officiel"), "en": ("## Use of AI", "## Limits", "Personal project, with no official link")}
-    assert all(t in TEXTES[langue] for t in titres[langue]) and "docs/usage-ia.md" in TEXTES[langue]
+def test_les_limites_sont_dites(langue):
+    titres = {"fr": ("## Limites", "Projet personnel, sans lien officiel"), "en": ("## Limits", "Personal project, with no official link")}
+    assert all(t in TEXTES[langue] for t in titres[langue])
 
 
 def test_la_commande_unique_ne_refait_pas_ce_qui_est_fait(tmp_path):

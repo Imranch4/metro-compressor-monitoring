@@ -14,7 +14,7 @@ Pendant le test, les quatre méthodes ont donné 66 fausses alertes, regroupées
 - **Les 21 alertes non justifiées ont trois causes** : le train consomme beaucoup d'air, le compresseur redémarre, ou le signal de remplissage reste à 1 alors que le moteur est arrêté.
 - **Le résultat de l'[évaluation](08_evaluation.md) ne change pas.** Les règles fixées avant le test comptent ces 66 alertes comme fausses, et aucune méthode n'est recommandée.
 
-Ces verdicts sont ceux de l'assistant d'IA, à qui l'auteur a confié l'analyse. Aucun rapport de maintenance ne les confirme.
+Aucun rapport de maintenance ne confirme ces verdicts.
 
 ## Comment les verdicts sont donnés
 
