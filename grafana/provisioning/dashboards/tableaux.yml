@@ -1,0 +1,8 @@
+# Grafana charge au démarrage tous les tableaux de bord (.json) de ce dossier.
+apiVersion: 1
+providers:
+  - name: alerte-compresseur
+    type: file
+    allowUiUpdates: false # le fichier du dépôt reste la seule version
+    options:
+      path: /etc/grafana/provisioning/dashboards

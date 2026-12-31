@@ -35,7 +35,7 @@ Mesuré sur les quatre heures autour du début de la panne 3, rejouées 200 fois
 | Alerte de l'Isolation Forest | 0,041 s |
 | Alerte de l'autoencodeur | 0,041 s |
 
-**Ce que ce délai contient.** Il va de l'envoi dans Kafka jusqu'au moment où Grafana reçoit la réponse de la base. Une seule horloge est utilisée, celle du PC. Il faut y ajouter le temps de rafraîchissement du tableau de bord, qui sera construit à l'étape « Démonstration ».
+**Ce que ce délai contient.** Il va de l'envoi dans Kafka jusqu'au moment où Grafana reçoit la réponse de la base. Une seule horloge est utilisée, celle du PC. Il faut y ajouter l'attente du rafraîchissement du tableau de bord : la page [Démonstration](11_demonstration.md) mesure le délai jusqu'à l'écran.
 
 **Ce qu'il ne contient pas.** C'est le temps de calcul et de transport, pas le temps de détection. La règle attend toujours une heure de remplissage avant de sonner, et les trois autres méthodes jugent une fois par heure. Les vrais délais de détection sont dans l'[évaluation](08_evaluation.md).
 

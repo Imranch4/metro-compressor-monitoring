@@ -1,0 +1,865 @@
+{
+  "uid": "alerte-compresseur",
+  "title": "Alerte Compresseur",
+  "tags": [],
+  "timezone": "utc",
+  "editable": false,
+  "graphTooltip": 1,
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "2020-06-05T09:00:00.000Z",
+    "to": "2020-06-05T13:05:00.000Z"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "1m"
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "train",
+        "label": "Train",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "timescaledb"
+        },
+        "refresh": 1,
+        "sort": 0,
+        "includeAll": false,
+        "multi": false,
+        "definition": "Le train rejoué en dernier est le premier de la liste",
+        "query": "SELECT train FROM heures GROUP BY train\nORDER BY (SELECT max(m.emis_le) FROM (SELECT emis_le FROM mesures WHERE mesures.train = heures.train ORDER BY ts DESC LIMIT 1) AS m) DESC"
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "name": "Alertes",
+        "enable": true,
+        "hide": false,
+        "iconColor": "#dc3c3d",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "timescaledb"
+        },
+        "target": {
+          "refId": "Anno",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT ts AS time, 'Alerte : ' || CASE methode WHEN 'règle simple' THEN 'Règle simple' WHEN 'carte EWMA' THEN 'Carte EWMA' WHEN 'isolation_forest' THEN 'Isolation Forest' WHEN 'autoencodeur' THEN 'Autoencodeur' ELSE methode END AS text\nFROM alertes\nWHERE train = '$train' AND $__timeFilter(ts)"
+        }
+      },
+      {
+        "name": "Pannes déclarées",
+        "enable": true,
+        "hide": false,
+        "iconColor": "#8a8a8a",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "timescaledb"
+        },
+        "target": {
+          "refId": "Anno",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT debut AS time, fin AS timeend, 'Panne ' || numero || ' déclarée par la maintenance' AS text\nFROM (VALUES\n    (1, timestamptz '2020-04-18 00:00+00', timestamptz '2020-04-18 23:59+00'),\n    (2, timestamptz '2020-05-29 23:30+00', timestamptz '2020-05-30 06:00+00'),\n    (3, timestamptz '2020-06-05 10:00+00', timestamptz '2020-06-07 14:30+00'),\n    (4, timestamptz '2020-07-15 14:30+00', timestamptz '2020-07-15 19:00+00')\n) AS p(numero, debut, fin)\nWHERE debut <= $__timeTo() AND fin >= $__timeFrom()"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Règle simple",
+      "description": "Dernier score de la méthode, divisé par son seuil. Au-dessus de 1, la méthode sonne.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT now() AS time,\n  CASE WHEN score IS NULL THEN 'Pas de score' WHEN score > seuil THEN 'ALERTE : seuil dépassé' ELSE 'Normal' END AS metric,\n  greatest(coalesce(score / seuil, 0), 0) AS value\nFROM scores\nWHERE train = '$train' AND methode = 'règle simple' AND ts <= $__timeTo()\nORDER BY ts DESC\nLIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: fois le seuil",
+          "decimals": 2,
+          "noValue": "en attente",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0a7d1c",
+                "value": null
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 1.0000001
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Carte EWMA",
+      "description": "Dernier score de la méthode, divisé par son seuil. Au-dessus de 1, la méthode sonne.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT now() AS time,\n  CASE WHEN score IS NULL THEN 'Pas de score' WHEN score > seuil THEN 'ALERTE : seuil dépassé' ELSE 'Normal' END AS metric,\n  greatest(coalesce(score / seuil, 0), 0) AS value\nFROM scores\nWHERE train = '$train' AND methode = 'carte EWMA' AND ts <= $__timeTo()\nORDER BY ts DESC\nLIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: fois le seuil",
+          "decimals": 2,
+          "noValue": "en attente",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0a7d1c",
+                "value": null
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 1.0000001
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Isolation Forest",
+      "description": "Dernier score de la méthode, divisé par son seuil. Au-dessus de 1, la méthode sonne.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT now() AS time,\n  CASE WHEN score IS NULL THEN 'Pas de score' WHEN score > seuil THEN 'ALERTE : seuil dépassé' ELSE 'Normal' END AS metric,\n  greatest(coalesce(score / seuil, 0), 0) AS value\nFROM scores\nWHERE train = '$train' AND methode = 'isolation_forest' AND ts <= $__timeTo()\nORDER BY ts DESC\nLIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: fois le seuil",
+          "decimals": 2,
+          "noValue": "en attente",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0a7d1c",
+                "value": null
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 1.0000001
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Autoencodeur",
+      "description": "Dernier score de la méthode, divisé par son seuil. Au-dessus de 1, la méthode sonne.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT now() AS time,\n  CASE WHEN score IS NULL THEN 'Pas de score' WHEN score > seuil THEN 'ALERTE : seuil dépassé' ELSE 'Normal' END AS metric,\n  greatest(coalesce(score / seuil, 0), 0) AS value\nFROM scores\nWHERE train = '$train' AND methode = 'autoencodeur' AND ts <= $__timeTo()\nORDER BY ts DESC\nLIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: fois le seuil",
+          "decimals": 2,
+          "noValue": "en attente",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0a7d1c",
+                "value": null
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 1.0000001
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Dernière mesure",
+      "description": "Date dans le jeu de données, pas l'heure du PC.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT max(ts) AS date FROM mesures WHERE train = '$train'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "en attente",
+          "unit": "time:DD/MM à HH:mm"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "orientation": "vertical",
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Délai d'écriture",
+      "description": "Temps médian des 100 dernières mesures, entre l'envoi dans Kafka et l'écriture dans la base. Le tableau se rafraîchit ensuite toutes les 5 secondes.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM ecrit_le - emis_le)) AS delai\nFROM (SELECT ecrit_le, emis_le FROM mesures WHERE train = '$train' ORDER BY ts DESC LIMIT 100) AS dernieres"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "en attente",
+          "unit": "s",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "orientation": "vertical",
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Pression du réservoir (bar)",
+      "description": "En temps normal, la pression monte pendant 2 minutes puis baisse lentement. Pendant une fuite, elle ne remonte plus assez pour que le compresseur s'arrête.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time_bucket('$__interval', ts) AS time, avg(reservoirs) AS \"Réservoir\"\nFROM mesures\nWHERE train = '$train' AND $__timeFilter(ts)\nGROUP BY 1\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "min": 6,
+          "max": 11,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "insertNulls": 600000,
+            "axisSoftMin": null
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "interval": "10s"
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Pression de purge, capteur DV_pressure (bar)",
+      "description": "Proche de 0 en temps normal. Pendant les pannes 1 à 3, elle reste vers 2 bar : l'air s'échappe.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 3,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time_bucket('$__interval', ts) AS time, avg(dv_pressure) AS \"Purge\"\nFROM mesures\nWHERE train = '$train' AND $__timeFilter(ts)\nGROUP BY 1\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "min": -0.5,
+          "max": 3,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "insertNulls": 600000,
+            "axisSoftMin": null
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "interval": "10s"
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Score de chaque méthode, divisé par son seuil",
+      "description": "Au-dessus de 1, la méthode sonne. L'axe est coupé à 3. La règle simple juge à chaque mesure, les trois autres une fois par heure.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 11,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time_bucket('$__interval', ts) AS time, max(score / seuil) AS \"Règle simple\"\nFROM scores\nWHERE train = '$train' AND methode = 'règle simple' AND $__timeFilter(ts)\nGROUP BY 1\nUNION ALL -- un score reste valable jusqu'au suivant : la ligne va jusqu'à la dernière mesure\n(SELECT least((SELECT max(ts) FROM mesures WHERE train = '$train'), $__timeTo()), score / seuil\n FROM scores WHERE train = '$train' AND methode = 'règle simple' AND ts <= $__timeTo() ORDER BY ts DESC LIMIT 1)\nORDER BY 1"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time_bucket('$__interval', ts) AS time, max(score / seuil) AS \"Carte EWMA\"\nFROM scores\nWHERE train = '$train' AND methode = 'carte EWMA' AND $__timeFilter(ts)\nGROUP BY 1\nUNION ALL -- un score reste valable jusqu'au suivant : la ligne va jusqu'à la dernière mesure\n(SELECT least((SELECT max(ts) FROM mesures WHERE train = '$train'), $__timeTo()), score / seuil\n FROM scores WHERE train = '$train' AND methode = 'carte EWMA' AND ts <= $__timeTo() ORDER BY ts DESC LIMIT 1)\nORDER BY 1"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time_bucket('$__interval', ts) AS time, max(score / seuil) AS \"Isolation Forest\"\nFROM scores\nWHERE train = '$train' AND methode = 'isolation_forest' AND $__timeFilter(ts)\nGROUP BY 1\nUNION ALL -- un score reste valable jusqu'au suivant : la ligne va jusqu'à la dernière mesure\n(SELECT least((SELECT max(ts) FROM mesures WHERE train = '$train'), $__timeTo()), score / seuil\n FROM scores WHERE train = '$train' AND methode = 'isolation_forest' AND ts <= $__timeTo() ORDER BY ts DESC LIMIT 1)\nORDER BY 1"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time_bucket('$__interval', ts) AS time, max(score / seuil) AS \"Autoencodeur\"\nFROM scores\nWHERE train = '$train' AND methode = 'autoencodeur' AND $__timeFilter(ts)\nGROUP BY 1\nUNION ALL -- un score reste valable jusqu'au suivant : la ligne va jusqu'à la dernière mesure\n(SELECT least((SELECT max(ts) FROM mesures WHERE train = '$train'), $__timeTo()), score / seuil\n FROM scores WHERE train = '$train' AND methode = 'autoencodeur' AND ts <= $__timeTo() ORDER BY ts DESC LIMIT 1)\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 3,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "insertNulls": false,
+            "axisSoftMin": null,
+            "lineInterpolation": "stepAfter",
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Règle simple"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Carte EWMA"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Isolation Forest"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#00a888"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Autoencodeur"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d28e05"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "interval": "10s"
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Alertes, et mesures responsables",
+      "description": "Le repère est le seuil pour la règle simple, et l'habitude des 28 derniers jours (ou de la période d'apprentissage) pour les autres méthodes.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "gridPos": {
+        "x": 11,
+        "y": 9,
+        "w": 13,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT ts AS \"Alerte\", CASE methode WHEN 'règle simple' THEN 'Règle simple' WHEN 'carte EWMA' THEN 'Carte EWMA' WHEN 'isolation_forest' THEN 'Isolation Forest' WHEN 'autoencodeur' THEN 'Autoencodeur' ELSE methode END AS \"Méthode\",\n  c.m ->> 'mesure' AS \"Mesure responsable\", (c.m ->> 'valeur')::float AS \"Valeur\", (c.m ->> 'repere')::float AS \"Repère\"\nFROM alertes CROSS JOIN LATERAL jsonb_array_elements(capteurs) WITH ORDINALITY AS c(m, rang)\nWHERE train = '$train' AND $__timeFilter(ts)\nORDER BY ts DESC, methode, c.rang"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": false
+          },
+          "decimals": 2,
+          "noValue": "Aucune alerte"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alerte"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:DD/MM HH:mm"
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Méthode"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Valeur"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Repère"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ]
+}

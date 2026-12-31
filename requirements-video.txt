@@ -1,0 +1,4 @@
+# En plus de requirements.txt, seulement pour refaire la vidéo (src/filmer_demo.py).
+-r requirements.txt
+imageio-ffmpeg==0.6.0
+playwright==1.66.1

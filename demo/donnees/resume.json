@@ -1,0 +1,292 @@
+{
+ "pannes": {
+  "1": {
+   "debut": "2020-04-18 00:00",
+   "fin": "2020-04-18 23:59",
+   "alertes": [
+    {
+     "methode": "règle simple",
+     "date": "2020-04-18 01:24:07",
+     "mesures": [
+      {
+       "mesure": "remplissage en cours (min)",
+       "valeur": 60.1,
+       "repere": 60
+      }
+     ]
+    },
+    {
+     "methode": "carte EWMA",
+     "date": "2020-04-18 02:00:08",
+     "mesures": [
+      {
+       "mesure": "part du temps en charge, moyenne",
+       "valeur": 0.9978,
+       "repere": 0.0909
+      }
+     ]
+    },
+    {
+     "methode": "isolation_forest",
+     "date": "2020-04-18 02:00:08",
+     "mesures": [
+      {
+       "mesure": "DV_pressure, moyenne",
+       "valeur": 1.9026,
+       "repere": -0.0172
+      },
+      {
+       "mesure": "part du temps en charge",
+       "valeur": 1.0,
+       "repere": 0.0661
+      },
+      {
+       "mesure": "TP2, moyenne",
+       "valeur": 8.5567,
+       "repere": 0.5797
+      }
+     ]
+    },
+    {
+     "methode": "autoencodeur",
+     "date": "2020-04-18 02:00:08",
+     "mesures": [
+      {
+       "mesure": "DV_pressure, moyenne",
+       "valeur": 1.9026,
+       "repere": -0.0168
+      },
+      {
+       "mesure": "H1, moyenne",
+       "valeur": -0.0094,
+       "repere": 8.1563
+      },
+      {
+       "mesure": "DV_pressure, variation",
+       "valeur": 0.2076,
+       "repere": 0.0795
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "debut": "2020-05-29 23:30",
+   "fin": "2020-05-30 06:00",
+   "alertes": [
+    {
+     "methode": "isolation_forest",
+     "date": "2020-05-30 00:00:02",
+     "mesures": [
+      {
+       "mesure": "DV_pressure, moyenne",
+       "valeur": 1.4563,
+       "repere": -0.0172
+      },
+      {
+       "mesure": "DV_pressure, variation",
+       "valeur": 0.8969,
+       "repere": 0.0045
+      },
+      {
+       "mesure": "part du temps en charge",
+       "valeur": 0.7521,
+       "repere": 0.0661
+      }
+     ]
+    },
+    {
+     "methode": "autoencodeur",
+     "date": "2020-05-30 00:00:02",
+     "mesures": [
+      {
+       "mesure": "DV_pressure, moyenne",
+       "valeur": 1.4563,
+       "repere": -0.0155
+      },
+      {
+       "mesure": "Reservoirs, variation",
+       "valeur": 0.2294,
+       "repere": 0.5747
+      },
+      {
+       "mesure": "TP3, variation",
+       "valeur": 0.2298,
+       "repere": 0.5759
+      }
+     ]
+    },
+    {
+     "methode": "règle simple",
+     "date": "2020-05-30 00:15:04",
+     "mesures": [
+      {
+       "mesure": "remplissage en cours (min)",
+       "valeur": 60.1,
+       "repere": 60
+      }
+     ]
+    },
+    {
+     "methode": "carte EWMA",
+     "date": "2020-05-30 01:00:00",
+     "mesures": [
+      {
+       "mesure": "part du temps en charge, moyenne",
+       "valeur": 0.5173,
+       "repere": 0.1047
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "debut": "2020-06-05 10:00",
+   "fin": "2020-06-07 14:30",
+   "alertes": [
+    {
+     "methode": "règle simple",
+     "date": "2020-06-05 10:48:38",
+     "mesures": [
+      {
+       "mesure": "remplissage en cours (min)",
+       "valeur": 60.1,
+       "repere": 60
+      }
+     ]
+    },
+    {
+     "methode": "isolation_forest",
+     "date": "2020-06-05 11:00:02",
+     "mesures": [
+      {
+       "mesure": "DV_pressure, moyenne",
+       "valeur": 2.1123,
+       "repere": -0.0172
+      },
+      {
+       "mesure": "part du temps en charge",
+       "valeur": 1.0,
+       "repere": 0.0661
+      },
+      {
+       "mesure": "TP2, moyenne",
+       "valeur": 7.9397,
+       "repere": 0.5797
+      }
+     ]
+    },
+    {
+     "methode": "autoencodeur",
+     "date": "2020-06-05 11:00:02",
+     "mesures": [
+      {
+       "mesure": "DV_pressure, moyenne",
+       "valeur": 2.1123,
+       "repere": -0.0154
+      },
+      {
+       "mesure": "DV_pressure, variation",
+       "valeur": 0.236,
+       "repere": 0.0566
+      },
+      {
+       "mesure": "Reservoirs, variation",
+       "valeur": 0.1495,
+       "repere": 0.5747
+      }
+     ]
+    },
+    {
+     "methode": "carte EWMA",
+     "date": "2020-06-05 12:00:00",
+     "mesures": [
+      {
+       "mesure": "part du temps en charge, moyenne",
+       "valeur": 0.5893,
+       "repere": 0.1212
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "debut": "2020-07-15 14:30",
+   "fin": "2020-07-15 19:00",
+   "alertes": [
+    {
+     "methode": "règle simple",
+     "date": "2020-07-14 23:16:18",
+     "mesures": [
+      {
+       "mesure": "plus long des 5 derniers repos (min)",
+       "valeur": 10.9,
+       "repere": 11
+      }
+     ]
+    },
+    {
+     "methode": "isolation_forest",
+     "date": "2020-07-15 01:00:04",
+     "mesures": [
+      {
+       "mesure": "TP2, moyenne",
+       "valeur": 3.2087,
+       "repere": 0.5797
+      },
+      {
+       "mesure": "part du temps en charge",
+       "valeur": 0.3554,
+       "repere": 0.0661
+      },
+      {
+       "mesure": "H1, moyenne",
+       "valeur": 5.8262,
+       "repere": 8.3303
+      }
+     ]
+    },
+    {
+     "methode": "autoencodeur",
+     "date": "2020-07-15 01:00:04",
+     "mesures": [
+      {
+       "mesure": "Motor_current, variation",
+       "valeur": 1.0559,
+       "repere": 2.2131
+      },
+      {
+       "mesure": "Oil_temperature, variation",
+       "valeur": 1.7839,
+       "repere": 3.5571
+      },
+      {
+       "mesure": "H1, moyenne",
+       "valeur": 5.8262,
+       "repere": 7.8813
+      }
+     ]
+    },
+    {
+     "methode": "carte EWMA",
+     "date": "2020-07-15 03:00:11",
+     "mesures": [
+      {
+       "mesure": "part du temps en charge, moyenne",
+       "valeur": 0.2928,
+       "repere": 0.1267
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "fausses_alertes": {
+  "règle simple": 12,
+  "carte EWMA": 14,
+  "isolation_forest": 25,
+  "autoencodeur": 15
+ },
+ "fausses_alertes_max": 6,
+ "semaines_surveillees": 13.35
+}
