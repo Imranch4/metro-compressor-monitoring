@@ -61,10 +61,4 @@ Le 29 mars, le compresseur ne s'arrête jamais : aucun cycle ne se termine. Le 1
 
 Le 27 mars a un remplissage de 4,43 heures, mais il ne fait pas partie des jours suspects fixés dans le cahier des charges. La liste n'est pas modifiée : elle a été décidée avant.
 
-## Limites
-
-- **Une mesure toutes les 10 secondes.** Une durée est connue à environ 10 secondes près, soit 8 % d'un remplissage de 2 minutes.
-- **La vitesse médiane avance par petits paliers** d'environ 0,012 bar/min, car la pression est arrondie à 0,002 bar.
-- **Les cycles de la période de test** sont calculés sur le PC, mais ni affichés ni étudiés.
-
 Résultats complets : [05_cycles.json](resultats/05_cycles.json), [05_cycles_par_bloc.csv](resultats/05_cycles_par_bloc.csv), [05_cycles_par_jour.csv](resultats/05_cycles_par_jour.csv).

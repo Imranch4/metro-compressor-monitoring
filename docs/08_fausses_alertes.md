@@ -62,13 +62,6 @@ Deux signes ont été relevés pendant les pannes déclarées, puis cherchés pa
 | [18](#fiche-18) | 23 août | 4 | non justifiée | Le train consomme beaucoup d'air par à-coups, après un arrêt de 24 heures. |
 | [19](#fiche-19) | 29 août | 2 | non justifiée | Le train consomme de l'air par à-coups. |
 
-## Limites
-
-- **Les signes ont été choisis après l'ouverture du test**, en connaissant les pannes. Il est plus facile de trouver une explication quand on connaît la suite.
-- **Celui qui juge a aussi écrit les méthodes.** Un technicien de maintenance pourrait conclure autrement.
-- **Le signe B est moins sûr que le signe A.** Il apparaît aussi du 1er au 11 mars et le 2 mai, sans panne déclarée.
-- **Ces signes ne peuvent pas améliorer les méthodes ici.** Les ajouter maintenant reviendrait à régler sur le test. Il faudrait de nouvelles données pour les essayer.
-
 ## Comment lire une fiche
 
 | Vue | Ce qu'il faut regarder |

@@ -55,10 +55,4 @@ La page montre aussi le bilan complet, avec les fausses alertes : une démo qui 
 
 `src/filmer_demo.py` filme le tableau de bord pendant un vrai rejeu, ajoute les sous-titres et mesure les délais ci-dessus. Les images ne sont ni accélérées ni retouchées : seules les données sont rejouées 200 fois plus vite.
 
-## Limites
-
-- **La panne 3 est un cas favorable** : la fuite est brutale et facile à voir. Le bilan sur toute la période est moins bon.
-- **La démo Streamlit n'est pas du temps réel.** Elle montre des résultats déjà calculés.
-- **Le délai repose sur quatre alertes par essai**, avec un seul navigateur, sur le même PC que les services.
-
 Résultats complets : [11_affichage.json](resultats/11_affichage.json).

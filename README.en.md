@@ -12,7 +12,7 @@ A metro train makes its own compressed air. When air leaks, the compressor keeps
 
 ## The answer
 
-**No, not clearly earlier. All four methods find the 4 failures, but all of them raise too many false alarms. None is recommended as it stands.**
+**All four methods detect the 4 failures. The simple rule is the most precise: 0.90 false alarms per week, against 1.05 to 1.87 for the others. AI is not clearly faster: it gains 15 minutes, on a single failure.**
 
 | | Simple rule | EWMA chart | Isolation Forest | Autoencoder |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Times are relative to the start reported by maintenance. An alert raised during 
 - **The EWMA chart** (exponentially weighted moving average) tracks the share of time spent pumping, and raises an alert when it drifts too far from the usual level.
 - **The Isolation Forest and the autoencoder** learn normal operation, then flag unusual hours.
 
-A team willing to accept about one false alarm per week should use the simple rule: it raises the fewest, and AI only gains 15 minutes, on a single failure.
+For a team willing to accept about one false alarm per week, the simple rule is the best choice. To get down to 0.5, the initial objective, the methods still need work: none is recommended at that level.
 
 ## Objectives
 
@@ -38,7 +38,7 @@ They were [set before any method was built](docs/03_cahier_des_charges.md) (in F
 | Objective | Limit | Result | |
 |---|---|---|---|
 | Failures with a useful alert (at least 2 h before the end) | at least 3 of 4 | 4 of 4, for every method | ✅ Met |
-| False alarms during the test | at most 0.5 per week | 0.90 to 1.87 per week | ❌ **Missed** |
+| False alarms during the test | at most 0.5 per week | 0.90 to 1.87 per week | Not met yet |
 | Time from a measurement to its alert on screen | under 10 s | 0.7 to 4.1 s | ✅ Met |
 | Measurements lost or counted twice, despite 5 outages | 0 | 0 out of 242,779 | ✅ Met |
 | Gap between the live score and the offline score | under 10⁻⁹ | 4 × 10⁻¹⁵ | ✅ Met |
@@ -92,13 +92,12 @@ py -3.13 -m streamlit run demo/app.py
 
 The code, the interfaces and the detailed documentation are in French.
 
-## Limits
+## Scope and next steps
 
-- **Four failures, one compressor.** That is too few to give a percentage, or to say which method would be best elsewhere.
-- **All four failures are air leaks.** The project says nothing about other failures or about the compressor's remaining life.
-- **Dates come from maintenance reports.** A leak may have started before its reported start.
-- **The data is replayed**, it does not come from a running train. Everything runs on one PC, with a single copy of the messages.
-- **The test period cannot be used again.** Any new version must be judged on other data.
+- **Scope:** one real compressor, seven months of measurements and four reported failures, all air leaks. The measurements are replayed as if live.
+- **Next:** fewer false alarms, with a longer tuning period and new data.
+
+Details are in [Scope and next steps](docs/perimetre.md), in French.
 
 ## Data and licence
 

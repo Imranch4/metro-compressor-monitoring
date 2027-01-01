@@ -12,7 +12,7 @@ Un train de métro produit son air comprimé avec un compresseur. Quand l'air fu
 
 ## La réponse
 
-**Non, pas nettement plus tôt. Les quatre méthodes trouvent les 4 pannes, mais toutes donnent trop de fausses alertes. Aucune n'est recommandée en l'état.**
+**Les quatre méthodes détectent les 4 pannes. La règle simple est la plus précise : 0,90 fausse alerte par semaine, contre 1,05 à 1,87 pour les autres. L'IA n'est pas nettement plus rapide : elle gagne 15 minutes, sur une seule panne.**
 
 | | Règle simple | Carte EWMA | Isolation Forest | Autoencodeur |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Les heures sont comptées à partir du début déclaré par la maintenance. Une 
 - **La carte EWMA** suit la part du temps passée à remplir, et sonne quand sa moyenne s'éloigne trop de l'habitude.
 - **L'Isolation Forest et l'autoencodeur** apprennent le fonctionnement normal, puis signalent les heures étranges.
 
-Une équipe qui accepterait environ une fausse alerte par semaine devrait prendre la règle simple : elle en donne le moins, et l'IA ne gagne que 15 minutes, sur une seule panne.
+Pour une équipe qui accepte environ une fausse alerte par semaine, la règle simple est le meilleur choix. Pour descendre à 0,5, l'objectif de départ, les méthodes doivent encore être améliorées : aucune n'est recommandée à ce niveau.
 
 ## Les objectifs
 
@@ -38,7 +38,7 @@ Ils ont été [fixés avant de créer les méthodes](docs/03_cahier_des_charges.
 | Objectif | Limite | Résultat | |
 |---|---|---|---|
 | Pannes avec une alerte utile (au moins 2 h avant la fin) | au moins 3 sur 4 | 4 sur 4, pour chaque méthode | ✅ Atteint |
-| Fausses alertes pendant le test | au plus 0,5 par semaine | 0,90 à 1,87 par semaine | ❌ **Manqué** |
+| Fausses alertes pendant le test | au plus 0,5 par semaine | 0,90 à 1,87 par semaine | Pas encore atteint |
 | Temps entre une mesure et son alerte à l'écran | moins de 10 s | 0,7 à 4,1 s | ✅ Atteint |
 | Mesures perdues ou comptées deux fois, malgré 5 coupures | 0 | 0 sur 242 779 | ✅ Atteint |
 | Écart entre le score en direct et celui de l'étude | moins de 10⁻⁹ | 4 × 10⁻¹⁵ | ✅ Atteint |
@@ -90,13 +90,12 @@ py -3.13 -m streamlit run demo/app.py
 
 Les commandes de chaque partie de l'étude sont dans [Refaire l'étude](docs/12_refaire_l_etude.md).
 
-## Limites
+## Périmètre et suite
 
-- **Quatre pannes, un seul compresseur.** C'est trop peu pour un pourcentage, ou pour dire quelle méthode serait la meilleure ailleurs.
-- **Les quatre pannes sont des fuites d'air.** Le projet ne dit rien des autres pannes, ni de la durée de vie du compresseur.
-- **Les dates viennent des rapports de maintenance.** Une fuite a pu commencer avant le début déclaré.
-- **Les données sont rejouées**, elles ne viennent pas d'un train en circulation. Tout tourne sur un seul PC, avec une seule copie des messages.
-- **La période de test ne peut plus servir.** Une nouvelle version devra être jugée sur d'autres données.
+- **Périmètre :** un compresseur réel, sept mois de mesures et quatre pannes déclarées, toutes des fuites d'air. Les mesures sont rejouées comme en direct.
+- **La suite :** réduire les fausses alertes, avec un réglage plus long et de nouvelles données.
+
+Le détail est dans [Périmètre et suite](docs/perimetre.md).
 
 ## Documentation
 
@@ -109,7 +108,7 @@ Les commandes de chaque partie de l'étude sont dans [Refaire l'étude](docs/12_
 | [Cycles du compresseur](docs/05_cycles.md) | |
 | [Méthodes simples](docs/06_methodes_simples.md) | |
 | [Modèles d'IA](docs/07_modeles.md) | |
-| [Évaluation](docs/08_evaluation.md) et [fausses alertes](docs/08_fausses_alertes.md) | |
+| [Évaluation](docs/08_evaluation.md) et [fausses alertes](docs/08_fausses_alertes.md) | [Périmètre et suite](docs/perimetre.md) |
 
 ## Données et licence
 

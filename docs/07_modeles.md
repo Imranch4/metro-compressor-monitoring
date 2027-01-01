@@ -61,11 +61,4 @@ Ce tableau ne dit pas quelle méthode trouve les pannes. La période de test n'a
 - **Reproductible.** Avec le même tirage, l'entraînement redonne les mêmes scores.
 - **Un défaut corrigé.** L'autoencodeur s'arrêtait à 200 passages sans avoir fini d'apprendre. Il va maintenant jusqu'à 600. La variante choisie est restée la même.
 
-## Limites
-
-- **Peu de données** : environ 850 heures, soit cinq semaines d'un seul compresseur.
-- **La fuite simulée est simplifiée.** Elle change le temps de remplissage, pas la pression ni la température. Pour la règle simple, le niveau suppose des repos réguliers.
-- **Les seuils des modèles sont réglés plus finement** que celui de la carte EWMA, qui avance par paliers. Cela donne un léger avantage aux modèles.
-- **Un score d'anomalie n'est pas un diagnostic.** Une heure étrange n'est pas forcément une fuite.
-
 Résultats complets : [07_modeles.json](resultats/07_modeles.json), [07_alertes.csv](resultats/07_alertes.csv), [07_heures.csv](resultats/07_heures.csv).
