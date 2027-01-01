@@ -57,11 +57,4 @@ Aucune panne n'est manquée, donc ce classement reste le même si une panne manq
 - **Comme en direct.** Les quatre méthodes ont été rejouées une mesure à la fois sur tout le fichier. Les alertes sont identiques.
 - **Avec la maintenance du 30 avril** : si elle suit la panne 1, trois méthodes ont une fausse alerte de moins (13, 24 et 14). La règle simple reste à 12, et la conclusion ne change pas.
 
-## Limites
-
-- **Quatre pannes, un seul compresseur.** Un autre train pourrait donner un autre classement.
-- **Les dates des pannes viennent des rapports de maintenance.** Le vrai début d'une fuite peut être plus ancien que le début déclaré.
-- **La fin de la période neutre est approximative.** La maintenance de la panne 4 est datée du 16 juillet, sans heure. Deux alertes données cette nuit-là, à 0 h 09 et à 1 h 00, comptent comme fausses.
-- **La période de test ne peut plus servir.** Toute nouvelle version des méthodes devra être jugée sur d'autres données.
-
 Résultats complets : [08_evaluation.json](resultats/08_evaluation.json), [08_alertes.csv](resultats/08_alertes.csv), [08_heures.csv](resultats/08_heures.csv), [08_moments.csv](resultats/08_moments.csv).

@@ -73,10 +73,4 @@ Sans attente entre les mesures, le service en a traité 5 890 par seconde, avec 
 
 L'Isolation Forest prenait 48 ms pour juger une seule heure, à cause des vérifications répétées par scikit-learn pour chacun des 300 arbres. Le même calcul, sans ces vérifications, prend 4,5 ms. Les scores sont exactement les mêmes, et un test le vérifie.
 
-## Limites
-
-- **Les données sont rejouées**, elles ne viennent pas d'un train en circulation. Un vrai réseau ajouterait du délai et des coupures.
-- **Tout tourne sur un seul PC**, sans secours.
-- **Le délai d'alerte repose sur quatre alertes**, une par méthode. Le délai des mesures repose sur 1 453 valeurs.
-
 Résultats complets : [09_direct.json](resultats/09_direct.json).

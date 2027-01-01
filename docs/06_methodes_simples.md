@@ -73,11 +73,4 @@ Ces chiffres ne disent pas si les méthodes trouvent les pannes. La période de 
 - **Un défaut corrigé pendant le réglage.** La carte sonnait le 30 mars au matin à cause des mesures de la veille, d'où l'attente d'une heure complète.
 - **Une liste allongée.** Les limites essayées pour la carte s'arrêtaient d'abord à 40. Une référence n'y trouvait aucune valeur permise, la liste va donc jusqu'à 200.
 
-## Limites
-
-- **Tout repose sur un seul événement**, celui du 27 mars. Avec 3,47 semaines de réglage, les seuils restent fragiles.
-- **La carte juge une fois par heure.** Son alerte peut arriver jusqu'à une heure après le signe.
-- **Une référence qui évolue peut s'habituer** à une fuite très lente, étalée sur plusieurs semaines.
-- **L'écart habituel est petit**, c'est pourquoi la limite paraît énorme. Les heures ne sont pas indépendantes : les limites classiques des manuels (autour de 3) donneraient 5 fausses alertes au réglage.
-
 Résultats complets : [06_reglage.json](resultats/06_reglage.json), [06_alertes.csv](resultats/06_alertes.csv), [06_heures.csv](resultats/06_heures.csv).

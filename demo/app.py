@@ -172,10 +172,10 @@ def bilan(resume: dict) -> None:
     st.table(pd.DataFrame([{"Méthode": NOMS[m], "Pannes trouvées": "4 sur 4", "Fausses alertes": n, "Limite fixée avant le test": limite}
                            for m, n in resume["fausses_alertes"].items()]).set_index("Méthode"))
     st.markdown(f"""
-Les quatre méthodes trouvent les 4 pannes, mais **aucune ne respecte la limite de {limite} fausses alertes** en {nombre(resume['semaines_surveillees'], 1)} semaines.
-L'IA ne détecte pas nettement plus tôt que la règle simple, qui donne le moins de fausses alertes. Aucune méthode n'est donc recommandée en l'état.
+Les quatre méthodes trouvent les 4 pannes. **La règle simple donne le moins de fausses alertes** : {min(resume['fausses_alertes'].values())} en {nombre(resume['semaines_surveillees'], 1)} semaines, pour un objectif de {limite}. L'IA n'est pas nettement plus rapide.
 
-**Limites.** Quatre pannes, toutes des fuites d'air, sur un seul compresseur. Une alerte donnée pendant la panne est une détection, pas une prédiction.
+**La suite :** réduire les fausses alertes, car aucune méthode n'atteint encore l'objectif.
+Les quatre pannes sont des fuites d'air, sur un seul compresseur. Une alerte donnée pendant la panne est une détection, pas une prédiction.
 """)
     st.caption(f"Données : [MetroPT-3](https://doi.org/10.24432/C5VW3R), licence CC BY 4.0, ici en moyennes par minute. "
                f"Code et explications : [dépôt GitHub]({DEPOT}). Projet personnel, sans lien officiel avec les producteurs des données.")

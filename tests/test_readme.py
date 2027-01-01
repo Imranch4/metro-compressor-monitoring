@@ -53,12 +53,13 @@ def test_le_tableau_des_objectifs(langue):
     for nombre in (fiabilite["mesures_envoyees"], direct["mesures_en_base"]):
         assert f"{nombre:,}".replace(",", " " if langue == "fr" else ",") in texte
     assert f"{max(m['ecart_max'] for m in direct['methodes'].values()):.0e}" == "4e-15" and "4 × 10⁻¹⁵" in texte
-    assert texte.count("✅") == 4 and texte.count("❌") == 1
+    assert texte.count("✅") == 4 and texte.count({"fr": "| Pas encore atteint |", "en": "| Not met yet |"}[langue]) == 1
 
 
 @pytest.mark.parametrize("langue", TEXTES)
-def test_les_limites_sont_dites(langue):
-    titres = {"fr": ("## Limites", "Projet personnel, sans lien officiel"), "en": ("## Limits", "Personal project, with no official link")}
+def test_le_perimetre_est_dit(langue):
+    titres = {"fr": ("## Périmètre et suite", "aucune n'est recommandée à ce niveau", "Projet personnel, sans lien officiel"),
+              "en": ("## Scope and next steps", "none is recommended at that level", "Personal project, with no official link")}
     assert all(t in TEXTES[langue] for t in titres[langue])
 
 

@@ -50,11 +50,4 @@ Compter les mesures ne suffirait pas : un service qui oublie sa mémoire peut ga
 
 GitHub Actions refait l'essai à chaque proposition de modification, avec Kafka, la base et le service. Les vraies données ne sont pas dans le dépôt : l'essai utilise 12 jours de mesures inventées (`src/donnees_inventees.py`), avec une fuite, un trou et des valeurs figées. Il échoue si une seule ligne est perdue, en double ou différente.
 
-## Limites
-
-- **Cinq coupures, à cinq moments.** L'essai ne couvre pas tous les instants possibles. La transaction, elle, protège chaque instant.
-- **Un programme tué n'est pas une panne de courant.** Le PC est resté allumé. Avec une vraie panne de courant ou un disque cassé, Kafka pourrait perdre ses derniers messages, car il n'y a qu'une seule copie. Une entreprise en garderait trois, sur trois machines.
-- **L'envoi n'a pas été coupé.** Pendant l'arrêt de Kafka, le programme de rejeu garde ses messages en mémoire. Dans un vrai train, l'appareil qui envoie les mesures devrait les garder lui aussi.
-- **Un arrêt de plus de 7 jours ferait perdre des messages** : Kafka les efface après ce délai.
-
 Résultats complets : [10_fiabilite.json](resultats/10_fiabilite.json).
